@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6d7ff7"/>
+      <stop offset="1" stop-color="#3f52d6"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- 声音波纹：右上，表示正在播放音频 -->
+  <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round">
+    <path d="M42 12 a6 9 0 0 1 0 18"/>
+    <path d="M49 8 a11 17 0 0 1 0 32"/>
+  </g>
+  <!-- 书写线：表示在写（直线） -->
+  <path d="M8 47 H48" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <!-- 铅笔：笔身斜向下，笔尖落在波浪线上 -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 16 L13 45" stroke="#ffffff" stroke-width="3.4"/>
+    <circle cx="26" cy="16" r="2.6" fill="#ffd24d" stroke="none"/>
+    <path d="M13 45 L9.8 42.6 L14.8 42.4 Z" fill="#ffffff" stroke="none"/>
+  </g>
+</svg>

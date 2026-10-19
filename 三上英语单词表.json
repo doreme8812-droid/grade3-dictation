@@ -1,0 +1,698 @@
+{
+  "source": "人教版PEP英语三年级上册（2024新版）Appendix 3 Words in each unit",
+  "grade": "三年级上册",
+  "subject": "english",
+  "total": 107,
+  "units": [
+    {
+      "unit": 1,
+      "title": "Unit 1 · Making friends",
+      "weekStart": 1,
+      "count": 15,
+      "words": [
+        {
+          "text": "name",
+          "cn": "名字",
+          "page": "p.4",
+          "level2": true
+        },
+        {
+          "text": "nice",
+          "cn": "令人愉快的；友好的",
+          "page": "p.4",
+          "level2": true
+        },
+        {
+          "text": "ear",
+          "cn": "耳朵",
+          "page": "p.5",
+          "level2": true
+        },
+        {
+          "text": "hand",
+          "cn": "手",
+          "page": "p.5",
+          "level2": true
+        },
+        {
+          "text": "eye",
+          "cn": "眼睛",
+          "page": "p.5",
+          "level2": true
+        },
+        {
+          "text": "mouth",
+          "cn": "嘴",
+          "page": "p.5",
+          "level2": true
+        },
+        {
+          "text": "arm",
+          "cn": "胳膊",
+          "page": "p.5",
+          "level2": true
+        },
+        {
+          "text": "can",
+          "cn": "可以",
+          "page": "p.7",
+          "level2": true
+        },
+        {
+          "text": "share",
+          "cn": "分享",
+          "page": "p.7",
+          "level2": true
+        },
+        {
+          "text": "smile",
+          "cn": "微笑；笑",
+          "page": "p.8",
+          "level2": false
+        },
+        {
+          "text": "listen",
+          "cn": "听；倾听",
+          "page": "p.8",
+          "level2": true
+        },
+        {
+          "text": "help",
+          "cn": "帮助",
+          "page": "p.8",
+          "level2": true
+        },
+        {
+          "text": "say",
+          "cn": "说；讲",
+          "page": "p.9",
+          "level2": true
+        },
+        {
+          "text": "friend",
+          "cn": "朋友",
+          "page": "p.9",
+          "level2": true
+        },
+        {
+          "text": "good",
+          "cn": "好的",
+          "page": "p.9",
+          "level2": true
+        }
+      ]
+    },
+    {
+      "unit": 2,
+      "title": "Unit 2 · Different families",
+      "weekStart": 4,
+      "count": 19,
+      "words": [
+        {
+          "text": "mum",
+          "cn": "（口语）妈妈",
+          "page": "p.16",
+          "level2": true
+        },
+        {
+          "text": "dad",
+          "cn": "（口语）爸爸；爹爹",
+          "page": "p.16",
+          "level2": true
+        },
+        {
+          "text": "grandma",
+          "cn": "奶奶；姥姥",
+          "page": "p.16",
+          "level2": true
+        },
+        {
+          "text": "grandpa",
+          "cn": "爷爷；姥爷",
+          "page": "p.16",
+          "level2": true
+        },
+        {
+          "text": "grandfather",
+          "cn": "（外）祖父；爷爷；姥爷；外公",
+          "page": "p.17",
+          "level2": true
+        },
+        {
+          "text": "grandmother",
+          "cn": "（外）祖母；奶奶；姥姥；外婆",
+          "page": "p.17",
+          "level2": true
+        },
+        {
+          "text": "mother",
+          "cn": "母亲；妈妈",
+          "page": "p.17",
+          "level2": true
+        },
+        {
+          "text": "father",
+          "cn": "父亲；爸爸",
+          "page": "p.17",
+          "level2": true
+        },
+        {
+          "text": "me",
+          "cn": "我",
+          "page": "p.17",
+          "level2": true
+        },
+        {
+          "text": "sister",
+          "cn": "姐；妹",
+          "page": "p.17",
+          "level2": true
+        },
+        {
+          "text": "family",
+          "cn": "家；家庭",
+          "page": "p.17",
+          "level2": true
+        },
+        {
+          "text": "have",
+          "cn": "有",
+          "page": "p.19",
+          "level2": true
+        },
+        {
+          "text": "big",
+          "cn": "大的",
+          "page": "p.19",
+          "level2": true
+        },
+        {
+          "text": "cousin",
+          "cn": "堂（表）兄弟；堂（表）姐妹",
+          "page": "p.19",
+          "level2": true
+        },
+        {
+          "text": "brother",
+          "cn": "兄；弟",
+          "page": "p.19",
+          "level2": true
+        },
+        {
+          "text": "baby",
+          "cn": "婴儿",
+          "page": "p.20",
+          "level2": true
+        },
+        {
+          "text": "uncle",
+          "cn": "伯父；叔父；舅父；姑父；姨父",
+          "page": "p.20",
+          "level2": true
+        },
+        {
+          "text": "aunt",
+          "cn": "伯母；婶母；舅母；姑母；姨母",
+          "page": "p.20",
+          "level2": true
+        },
+        {
+          "text": "small",
+          "cn": "小的",
+          "page": "p.21",
+          "level2": true
+        }
+      ]
+    },
+    {
+      "unit": 3,
+      "title": "Unit 3 · Amazing animals",
+      "weekStart": 7,
+      "count": 21,
+      "words": [
+        {
+          "text": "like",
+          "cn": "喜欢",
+          "page": "p.28",
+          "level2": true
+        },
+        {
+          "text": "dog",
+          "cn": "狗",
+          "page": "p.28",
+          "level2": true
+        },
+        {
+          "text": "pet",
+          "cn": "宠物",
+          "page": "p.28",
+          "level2": true
+        },
+        {
+          "text": "cat",
+          "cn": "猫",
+          "page": "p.28",
+          "level2": true
+        },
+        {
+          "text": "fish",
+          "cn": "鱼；鱼肉",
+          "page": "p.29",
+          "level2": true
+        },
+        {
+          "text": "bird",
+          "cn": "鸟",
+          "page": "p.29",
+          "level2": true
+        },
+        {
+          "text": "rabbit",
+          "cn": "兔",
+          "page": "p.29",
+          "level2": true
+        },
+        {
+          "text": "go",
+          "cn": "去；走",
+          "page": "p.31",
+          "level2": true
+        },
+        {
+          "text": "zoo",
+          "cn": "动物园",
+          "page": "p.31",
+          "level2": true
+        },
+        {
+          "text": "fox",
+          "cn": "狐狸",
+          "page": "p.31",
+          "level2": false
+        },
+        {
+          "text": "Miss",
+          "cn": "（学生对女教师的称呼）老师；女士",
+          "page": "p.31",
+          "level2": true
+        },
+        {
+          "text": "panda",
+          "cn": "大熊猫",
+          "page": "p.31",
+          "level2": true
+        },
+        {
+          "text": "cute",
+          "cn": "可爱的",
+          "page": "p.31",
+          "level2": true
+        },
+        {
+          "text": "monkey",
+          "cn": "猴子",
+          "page": "p.32",
+          "level2": true
+        },
+        {
+          "text": "tiger",
+          "cn": "老虎",
+          "page": "p.32",
+          "level2": true
+        },
+        {
+          "text": "elephant",
+          "cn": "大象",
+          "page": "p.32",
+          "level2": true
+        },
+        {
+          "text": "lion",
+          "cn": "狮；狮子",
+          "page": "p.32",
+          "level2": true
+        },
+        {
+          "text": "animal",
+          "cn": "动物",
+          "page": "p.33",
+          "level2": true
+        },
+        {
+          "text": "giraffe",
+          "cn": "长颈鹿",
+          "page": "p.33",
+          "level2": false
+        },
+        {
+          "text": "tall",
+          "cn": "高的",
+          "page": "p.33",
+          "level2": true
+        },
+        {
+          "text": "fast",
+          "cn": "快的",
+          "page": "p.33",
+          "level2": true
+        }
+      ]
+    },
+    {
+      "unit": 4,
+      "title": "Unit 4 · Plants around us",
+      "weekStart": 10,
+      "count": 19,
+      "words": [
+        {
+          "text": "apple",
+          "cn": "苹果",
+          "page": "p.40",
+          "level2": true
+        },
+        {
+          "text": "banana",
+          "cn": "香蕉",
+          "page": "p.40",
+          "level2": true
+        },
+        {
+          "text": "farm",
+          "cn": "农场",
+          "page": "p.40",
+          "level2": true
+        },
+        {
+          "text": "air",
+          "cn": "空气",
+          "page": "p.40",
+          "level2": true
+        },
+        {
+          "text": "orange",
+          "cn": "橙子；柑橘",
+          "page": "p.41",
+          "level2": true
+        },
+        {
+          "text": "grape",
+          "cn": "葡萄",
+          "page": "p.41",
+          "level2": true
+        },
+        {
+          "text": "school",
+          "cn": "学校",
+          "page": "p.43",
+          "level2": true
+        },
+        {
+          "text": "garden",
+          "cn": "花园",
+          "page": "p.43",
+          "level2": true
+        },
+        {
+          "text": "need",
+          "cn": "需要",
+          "page": "p.43",
+          "level2": false
+        },
+        {
+          "text": "water",
+          "cn": "给……浇水；水",
+          "page": "p.43",
+          "level2": true
+        },
+        {
+          "text": "flower",
+          "cn": "花；花朵",
+          "page": "p.43",
+          "level2": true
+        },
+        {
+          "text": "grass",
+          "cn": "草；草地",
+          "page": "p.43",
+          "level2": true
+        },
+        {
+          "text": "plant",
+          "cn": "种植；植物",
+          "page": "p.43",
+          "level2": true
+        },
+        {
+          "text": "new",
+          "cn": "新的",
+          "page": "p.43",
+          "level2": true
+        },
+        {
+          "text": "tree",
+          "cn": "树",
+          "page": "p.43",
+          "level2": true
+        },
+        {
+          "text": "sun",
+          "cn": "阳光；太阳",
+          "page": "p.44",
+          "level2": true
+        },
+        {
+          "text": "give",
+          "cn": "给",
+          "page": "p.45",
+          "level2": true
+        },
+        {
+          "text": "us",
+          "cn": "我们",
+          "page": "p.45",
+          "level2": true
+        },
+        {
+          "text": "them",
+          "cn": "它们；他们；她们",
+          "page": "p.45",
+          "level2": true
+        }
+      ]
+    },
+    {
+      "unit": 5,
+      "title": "Unit 5 · The colourful world",
+      "weekStart": 13,
+      "count": 17,
+      "words": [
+        {
+          "text": "colour",
+          "cn": "颜色",
+          "page": "p.52",
+          "level2": true
+        },
+        {
+          "text": "orange",
+          "cn": "橙红色；橙红色的",
+          "page": "p.52",
+          "level2": true
+        },
+        {
+          "text": "green",
+          "cn": "绿色；绿色的",
+          "page": "p.52",
+          "level2": true
+        },
+        {
+          "text": "red",
+          "cn": "红色；红色的",
+          "page": "p.52",
+          "level2": true
+        },
+        {
+          "text": "blue",
+          "cn": "蓝色；蓝色的",
+          "page": "p.52",
+          "level2": true
+        },
+        {
+          "text": "make",
+          "cn": "使出现；做",
+          "page": "p.52",
+          "level2": true
+        },
+        {
+          "text": "purple",
+          "cn": "紫色；紫色的",
+          "page": "p.52",
+          "level2": true
+        },
+        {
+          "text": "brown",
+          "cn": "棕色；棕色的",
+          "page": "p.53",
+          "level2": true
+        },
+        {
+          "text": "bear",
+          "cn": "熊",
+          "page": "p.53",
+          "level2": true
+        },
+        {
+          "text": "yellow",
+          "cn": "黄色；黄色的",
+          "page": "p.53",
+          "level2": true
+        },
+        {
+          "text": "duck",
+          "cn": "鸭",
+          "page": "p.53",
+          "level2": true
+        },
+        {
+          "text": "sea",
+          "cn": "海；海洋",
+          "page": "p.53",
+          "level2": true
+        },
+        {
+          "text": "some",
+          "cn": "一些",
+          "page": "p.55",
+          "level2": true
+        },
+        {
+          "text": "pink",
+          "cn": "粉色；粉色的",
+          "page": "p.55",
+          "level2": true
+        },
+        {
+          "text": "draw",
+          "cn": "画",
+          "page": "p.55",
+          "level2": true
+        },
+        {
+          "text": "white",
+          "cn": "白色；白色的",
+          "page": "p.56",
+          "level2": true
+        },
+        {
+          "text": "black",
+          "cn": "黑色；黑色的",
+          "page": "p.56",
+          "level2": true
+        }
+      ]
+    },
+    {
+      "unit": 6,
+      "title": "Unit 6 · Useful numbers",
+      "weekStart": 16,
+      "count": 16,
+      "words": [
+        {
+          "text": "old",
+          "cn": "（多少）岁；年纪；旧的",
+          "page": "p.64",
+          "level2": true
+        },
+        {
+          "text": "five",
+          "cn": "五",
+          "page": "p.64",
+          "level2": false
+        },
+        {
+          "text": "year",
+          "cn": "年纪；年",
+          "page": "p.64",
+          "level2": true
+        },
+        {
+          "text": "one",
+          "cn": "一",
+          "page": "p.65",
+          "level2": false
+        },
+        {
+          "text": "two",
+          "cn": "二",
+          "page": "p.65",
+          "level2": false
+        },
+        {
+          "text": "three",
+          "cn": "三",
+          "page": "p.65",
+          "level2": false
+        },
+        {
+          "text": "four",
+          "cn": "四",
+          "page": "p.65",
+          "level2": false
+        },
+        {
+          "text": "ten",
+          "cn": "十",
+          "page": "p.67",
+          "level2": false
+        },
+        {
+          "text": "six",
+          "cn": "六",
+          "page": "p.67",
+          "level2": false
+        },
+        {
+          "text": "seven",
+          "cn": "七",
+          "page": "p.68",
+          "level2": false
+        },
+        {
+          "text": "eight",
+          "cn": "八",
+          "page": "p.68",
+          "level2": false
+        },
+        {
+          "text": "nine",
+          "cn": "九",
+          "page": "p.68",
+          "level2": false
+        },
+        {
+          "text": "o'clock",
+          "cn": "（表示整点）……点钟",
+          "page": "p.69",
+          "level2": true
+        },
+        {
+          "text": "cut",
+          "cn": "切块",
+          "page": "p.69",
+          "level2": true
+        },
+        {
+          "text": "eat",
+          "cn": "吃",
+          "page": "p.69",
+          "level2": true
+        },
+        {
+          "text": "cake",
+          "cn": "蛋糕",
+          "page": "p.69",
+          "level2": true
+        }
+      ]
+    }
+  ]
+}

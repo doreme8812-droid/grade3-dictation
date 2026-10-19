@@ -1,0 +1,16 @@
+{
+  "name": "每日听写 · Chinese with Dora",
+  "short_name": "每日听写",
+  "description": "语文 / 英文每日听写练习：按进度抽词、语音朗读、错词纠错、积分激励。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "zh-CN",
+  "background_color": "#f5f6f8",
+  "theme_color": "#f5f6f8",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

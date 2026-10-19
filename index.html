@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="每日听写">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#f5f6f8">
+<title>三年级上听写 · 复习专用</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --ink:#1b1d21; --muted:#767b83; --line:#e7e9ee;
+  --brand:#5b6ef5; --brand-ink:#3f52d6; --soft:#eef1fe;
+  --ok:#1f9d63; --ok-soft:#e8f7ef; --bad:#e2483d; --bad-soft:#fdecea;
+  --warn:#dd8a26; --warn-soft:#fdf4e4;
+  --r:14px; --sh:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC",sans-serif;
+  padding-bottom:calc(70px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+.wrap{max-width:560px;margin:0 auto;padding:0 14px}
+button{font-family:inherit;font-size:15px;cursor:pointer;border:0;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:16px;color:var(--ink)}
+.ctl select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+
+.top{position:sticky;top:0;z-index:30;background:rgba(245,246,248,.92);backdrop-filter:saturate(180%) blur(12px);
+  border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:54px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:.2px}
+.logo .mark{width:26px;height:26px;border-radius:8px;flex:0 0 auto;
+  background:linear-gradient(180deg,#6d7ff7,#3f52d6);display:grid;place-items:center;
+  box-shadow:0 2px 6px rgba(91,110,245,.35)}
+.logo .mark svg{width:17px;height:17px;display:block;fill:none;stroke:#fff;
+  stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.logo .mark svg .w{fill:#fff;stroke:none}
+.logo .hl{color:var(--brand)}
+.pill{margin-left:auto;background:var(--soft);color:var(--brand-ink);font-weight:700;font-size:13px;
+  padding:5px 11px;border-radius:999px;white-space:nowrap}
+.back{font-size:14px;color:var(--brand);font-weight:600;padding:6px 0}
+
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-top:14px}
+.card.tight{padding:13px 14px}
+h2.t{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.4px;margin:22px 4px 0}
+.row{display:flex;align-items:center;gap:10px}
+.muted{color:var(--muted);font-size:13px}
+.sm{font-size:12.5px}
+.b{font-weight:700}
+.grow{flex:1;min-width:0}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--brand);color:#fff;
+  font-weight:600;border-radius:12px;padding:13px 18px;width:100%;font-size:15.5px}
+.btn:active{transform:scale(.985)}
+.btn.sec{background:#eef0f4;color:var(--ink)}
+.btn.gho{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.dang{background:var(--bad-soft);color:var(--bad)}
+.btn.ok{background:var(--ok-soft);color:var(--ok)}
+.btn.sm{padding:9px 12px;font-size:13.5px;border-radius:10px;width:auto}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+.f{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.f:last-child{border-bottom:0}
+.f label{font-size:14px}
+.f .ctl{margin-left:auto;display:flex;align-items:center;gap:8px}
+input[type=text],input[type=number],input[type=time],input[type=date],select,textarea{
+  border:1px solid var(--line);border-radius:9px;padding:8px 10px;background:#fff;width:100%}
+.f input[type=text],.f input[type=number],.f input[type=time],.f input[type=date],.f select{width:130px;text-align:right}
+textarea{resize:vertical;min-height:110px;line-height:1.7;font-size:14px}
+.sw{width:46px;height:27px;border-radius:999px;background:#d8dbe2;position:relative;transition:.18s;flex:none}
+.sw::after{content:"";position:absolute;top:2.5px;left:2.5px;width:22px;height:22px;border-radius:50%;background:#fff;
+  box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.18s}
+.sw.on{background:var(--ok)}
+.sw.on::after{transform:translateX(19px)}
+
+.stage{text-align:center;padding:10px 0 4px}
+.ring{width:196px;height:196px;margin:6px auto 0;border-radius:50%;
+  background:conic-gradient(var(--brand) calc(var(--p,0)*1%), var(--line) 0);display:grid;place-items:center}
+.ring .in{width:160px;height:160px;border-radius:50%;background:var(--card);display:grid;place-items:center;
+  box-shadow:inset 0 0 0 1px var(--line)}
+.ring .big{font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1}
+.ring .lb{font-size:12.5px;color:var(--muted);margin-top:6px}
+.ord{font-size:14px;color:var(--muted);font-weight:600}
+.ord b{color:var(--brand);font-size:17px}
+
+.gitem{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.gitem:last-child{border-bottom:0}
+.gno{width:24px;height:24px;border-radius:7px;background:#f0f2f5;color:var(--muted);font-size:12px;font-weight:700;
+  display:grid;place-items:center;flex:none}
+.gword{flex:1;font-size:22px;font-weight:600;line-height:1.3}
+.gword.cn{font-family:"Kaiti SC","STKaiti","KaiTi",serif;font-size:26px}
+.ghint{font-size:12px;color:var(--muted);font-weight:400;display:block;margin-top:1px}
+.gbtn{width:38px;height:34px;border-radius:9px;background:var(--ok-soft);color:var(--ok);font-size:17px;font-weight:800;flex:none}
+.gbtn.bad{background:var(--bad-soft);color:var(--bad)}
+
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:7px;background:#f0f2f5;color:var(--muted)}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.br{background:var(--soft);color:var(--brand-ink)}
+.bar{height:7px;border-radius:99px;background:#eef0f4;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px}
+.bar i.b{background:var(--brand)}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+
+.task{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-top:11px;
+  border-left:4px solid var(--c,var(--brand))}
+.unit{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden;background:#fff}
+.uhead{display:flex;align-items:center;gap:10px;padding:12px 13px;cursor:pointer}
+.uname{font-weight:700;font-size:14.5px}
+.ubody{border-top:1px solid var(--line);padding:10px 13px 13px;background:#fcfcfd;display:none}
+.unit.open .ubody{display:block}
+.wlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.wchip{display:inline-flex;align-items:center;gap:5px;background:#f4f5f8;border-radius:8px;padding:5px 9px;font-size:14px}
+.wchip.m{background:var(--ok-soft);color:var(--ok)}
+.wchip.f{background:var(--bad-soft);color:var(--bad)}
+.wchip.g{background:var(--warn-soft);color:var(--warn)}
+.wchip .h{font-size:11px;color:var(--muted)}
+.bkrow{display:flex;align-items:center;gap:11px;padding:13px 14px;border-bottom:1px solid var(--line);cursor:pointer}
+.bkrow:last-child{border-bottom:0}
+.bkrow .bt{font-weight:700;font-size:15px}
+
+.res{text-align:center;padding:8px 0 2px}
+.res .pts{font-size:56px;font-weight:800;letter-spacing:-2px;color:var(--brand);line-height:1.1}
+.res .pts small{font-size:18px;font-weight:700;margin-left:2px}
+.brk{display:flex;gap:8px;margin-top:12px}
+.brk div{flex:1;background:#fafbfc;border:1px solid var(--line);border-radius:11px;padding:10px 6px}
+.brk .v{font-size:19px;font-weight:800}
+.brk .k{font-size:11.5px;color:var(--muted)}
+
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);display:flex;max-width:560px;margin:0 auto}
+.tabs button{flex:1;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:#9aa0a8;font-size:11px;font-weight:600}
+.tabs button.on{color:var(--brand)}
+.tabs .ic{font-size:19px;line-height:1}
+
+.mask{position:fixed;inset:0;background:rgba(20,22,28,.42);z-index:60;display:flex;align-items:flex-end;justify-content:center;animation:fade .18s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.modal{background:#fff;width:100%;max-width:560px;border-radius:18px 18px 0 0;padding:18px 16px calc(20px + env(safe-area-inset-bottom));
+  max-height:88vh;overflow:auto;animation:up .22s cubic-bezier(.2,.8,.3,1)}
+@keyframes up{from{transform:translateY(24px)}to{transform:none}}
+.empty{text-align:center;padding:34px 16px;color:var(--muted)}
+.empty .e{font-size:34px;margin-bottom:8px}
+.note{background:var(--soft);border-radius:11px;padding:11px 12px;font-size:12.8px;color:var(--brand-ink);line-height:1.6}
+.note.w{background:var(--warn-soft);color:#8a5a12}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(27,29,33,.92);color:#fff;
+  padding:10px 16px;border-radius:11px;font-size:13.5px;z-index:99;animation:up .2s;max-width:80%;text-align:center}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap" id="topbar"></div></div>
+<div class="wrap" id="app"></div>
+<div class="tabs" id="tabs"></div>
+<div id="modalHost"></div>
+
+<script>
+/* ============ 1. 工具 ============ */
+const KEY='dora_dictation_grade3';
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const nowHM=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2000)}
+function modal(html){$('#modalHost').innerHTML='<div class="mask" onclick="if(event.target===this)closeModal()"><div class="modal">'+html+'</div></div>'}
+function closeModal(){$('#modalHost').innerHTML=''}
+
+/* ============ 2. 语言表 ============ */
+const LANGS=[
+ {k:'zh-CN',n:'中文 · 普通话'},{k:'zh-HK',n:'粤语 · 广东话'},{k:'en-US',n:'英语 · 美音'},
+ {k:'en-GB',n:'英语 · 英音'},{k:'fr-FR',n:'法语'},{k:'ja-JP',n:'日语'},{k:'ko-KR',n:'韩语'},
+ {k:'es-ES',n:'西班牙语'},{k:'de-DE',n:'德语'},{k:'other',n:'其他（手动填语言代码）'}
+];
+const langName=k=>{const l=LANGS.find(x=>x.k===k);return l?l.n:(k||'未设置')};
+const isCJK=k=>/^zh|^ja|^ko/.test(k||'');
+// 汉字语言写字慢，拼音语言拼读快 —— 节奏默认不同（语速整体下调，听写时更易跟写）
+function presetFor(lang){
+  return isCJK(lang)
+    ? {dailyCount:10, reads:3, gapRead:20, gapWord:30, rate:0.75}
+    : {dailyCount:12, reads:3, gapRead:15, gapWord:22, rate:0.7};
+}
+const MAX_ACTIVE=5;
+const PALETTE=['#5b6ef5','#1f9d63','#dd8a26','#d4537e','#7f77dd','#378add'];
+
+/* ============ 3. 数据层 ============ */
+function bankSettings(){
+  return {deadline:'19:30', masterTarget:7, errPenalty:1.5, maxTarget:12, hardCap:15,
+    forcedRatio:0.5, unitWeeks:3, unlockRate:0.9, readHint:false, voiceURI:'', pitch:1};
+}
+function newBank(name,lang,startDate){
+  const p=presetFor(lang);
+  return {id:uid('b'), name:name||'新词库', lang, startDate:startDate||todayStr(),
+    status:'active', color:0, createdAt:todayStr(), units:[],
+    settings:Object.assign(bankSettings(), p)};
+}
+const LOCKED=true;
+const SEED_CN=`【第1组 · 第1周 · 21词】（第1、2课）
+山坡
+学校
+飘扬
+课文
+声音
+招引
+热闹
+古老
+粗壮
+枝干
+洁白
+轰响
+阵雨
+湿润
+风笛
+狂欢
+觉得
+功课
+放学
+老师
+急急忙忙
+
+【第2组 · 第4周 · 28词】（第5、6课）
+秋风
+放晴
+明朗
+地面
+亮晶晶
+落叶
+图案
+闪闪发光
+尽头
+排列
+规则
+凌乱
+歌唱
+迟到
+秋天
+清凉
+炎热
+枫树
+邮票
+凉爽
+果树
+菊花
+仙子
+频频
+气味
+香甜
+松果
+丰收
+
+【第3组 · 第6周 · 22词】（第8课 + 语文园地）
+门板
+准备
+旁边
+暴风雨
+安心
+低头
+吃力
+再见
+母鸡
+注意
+屋子
+漂亮
+意思
+因此
+恒心
+神圣
+萌发
+妥当
+车轴
+阁楼
+培植
+厘米
+
+【第4组 · 第9周 · 30词】（第11、12课）
+葫芦
+声明
+神仙
+普通
+让步
+条件
+指甲
+得到
+衣服
+所以
+要是
+可怜
+最好
+科学
+旅行
+要好
+答应
+做梦
+来得及
+救命
+大吃一惊
+尾巴
+牙齿
+肚皮
+食物
+消化
+当然
+刚才
+知觉
+光亮
+
+【第5组 · 第11周 · 24词】（第14、15课 + 语文园地）
+申请
+介绍
+主旨
+占领
+乏力
+母亲
+外祖父
+船夫
+羽毛
+翠绿
+静悄悄
+翠鸟
+捕鱼
+草地
+蒲公英
+盛开
+玩耍
+一本正经
+使劲
+钓鱼
+观察
+合拢
+张开
+喜爱
+
+【第6组 · 第14周 · 33词】（第16、17课）
+风景
+优美
+物产
+交错
+岩石
+鹿角
+成群结队
+布满
+条纹
+周身
+皮球
+茂密
+肥料
+祖国
+事业
+发展
+海滨
+街道
+交界
+水平线
+机帆船
+来来往往
+朝阳
+渔民
+贝壳
+理睬
+汽笛
+出海
+银光闪闪
+庭院
+散发
+打扫
+干净
+
+【第7组 · 第16周 · 38词】（第18、21、22课 + 语文园地）
+东北
+密密层层
+严严实实
+视线
+山谷
+起来
+照射
+各种各样
+花坛
+显得
+苍翠
+药材
+捕捉
+野兔
+景色
+宝库
+大自然
+美妙
+音乐家
+手风琴
+歌手
+感受
+温柔
+合奏
+充满
+威力
+乐器
+屋顶
+河流
+轻快
+合唱
+水塘
+昆虫
+万物
+沉思
+搬家
+井然有序
+精神
+
+【第8组 · 第19周 · 54词】（第22课续 + 第24、25课 + 语文园地）
+植物
+千姿百态
+鲜美
+池塘
+秋高气爽
+倒映
+游玩
+画册
+无穷
+奥秘
+无尽
+田螺
+螃蟹
+鲤鱼
+鲫鱼
+鲨鱼
+生物
+从事
+成就
+学期
+考试
+平均
+再三
+同意
+难得
+值班
+努力
+满分
+国家
+地位
+环节
+难度
+刻苦
+兴奋
+手术台
+阵地
+战斗
+打响
+当头一棒
+伤员
+陆续
+血丝
+匆匆
+医生
+转告
+赶忙
+迅速
+争分夺秒
+连续
+怒目圆睁
+眨眼
+眼眶
+目瞪口呆
+耳闻目睹
+
+----------------------------------------------------
+备注：
+· 第8组 54 词偏大，是因为第22课跨页部分和两个园地都归到了这里。
+  如果嫌大，可以把「田螺…鲨鱼」（园地）单独作为一个小组。
+· 分组词量和「3-4 周一单元」的节奏经过核对：前期每组 20-30 词
+  约 3 周可过完，后期组大是因为选词是全池加权的，不卡进度。
+`;
+const SEED_EN=`【英语】词库（语言选 English）
+  → 进入该词库 → 添加单元 → 把下面从「第1单元」到结尾整段复制粘贴进生词框
+  → 勾选「多单元」，点导入。6 个单元一次录完。
+说明：每行格式为「单词 + 中文释义」，应用只朗读第一个（英文单词），
+     中文释义作为提示显示，方便家长核对，不影响听写。
+起始周按一学期约 20 周、6 个单元每单元约 3 周排布；学得慢可自行改起始周。
+注：Unit 3 的 red panda（小熊猫）为词组，由 red + panda 两词组合，未单列。
+----------------------------------------------------
+
+【第1单元 Unit 1 · Making friends · 第1周 · 15词】
+name	名字
+nice	令人愉快的；友好的
+ear	耳朵
+hand	手
+eye	眼睛
+mouth	嘴
+arm	胳膊
+can	可以
+share	分享
+smile	微笑；笑
+listen	听；倾听
+help	帮助
+say	说；讲
+friend	朋友
+good	好的
+
+【第2单元 Unit 2 · Different families · 第4周 · 19词】
+mum	（口语）妈妈
+dad	（口语）爸爸；爹爹
+grandma	奶奶；姥姥
+grandpa	爷爷；姥爷
+grandfather	（外）祖父；爷爷；姥爷；外公
+grandmother	（外）祖母；奶奶；姥姥；外婆
+mother	母亲；妈妈
+father	父亲；爸爸
+me	我
+sister	姐；妹
+family	家；家庭
+have	有
+big	大的
+cousin	堂（表）兄弟；堂（表）姐妹
+brother	兄；弟
+baby	婴儿
+uncle	伯父；叔父；舅父；姑父；姨父
+aunt	伯母；婶母；舅母；姑母；姨母
+small	小的
+
+【第3单元 Unit 3 · Amazing animals · 第7周 · 21词】
+like	喜欢
+dog	狗
+pet	宠物
+cat	猫
+fish	鱼；鱼肉
+bird	鸟
+rabbit	兔
+go	去；走
+zoo	动物园
+fox	狐狸
+Miss	（学生对女教师的称呼）老师；女士
+panda	大熊猫
+cute	可爱的
+monkey	猴子
+tiger	老虎
+elephant	大象
+lion	狮；狮子
+animal	动物
+giraffe	长颈鹿
+tall	高的
+fast	快的
+
+【第4单元 Unit 4 · Plants around us · 第10周 · 19词】
+apple	苹果
+banana	香蕉
+farm	农场
+air	空气
+orange	橙子；柑橘
+grape	葡萄
+school	学校
+garden	花园
+need	需要
+water	给……浇水；水
+flower	花；花朵
+grass	草；草地
+plant	种植；植物
+new	新的
+tree	树
+sun	阳光；太阳
+give	给
+us	我们
+them	它们；他们；她们
+
+【第5单元 Unit 5 · The colourful world · 第13周 · 17词】
+colour	颜色
+orange	橙红色；橙红色的
+green	绿色；绿色的
+red	红色；红色的
+blue	蓝色；蓝色的
+make	使出现；做
+purple	紫色；紫色的
+brown	棕色；棕色的
+bear	熊
+yellow	黄色；黄色的
+duck	鸭
+sea	海；海洋
+some	一些
+pink	粉色；粉色的
+draw	画
+white	白色；白色的
+black	黑色；黑色的
+
+【第6单元 Unit 6 · Useful numbers · 第16周 · 16词】
+old	（多少）岁；年纪；旧的
+five	五
+year	年纪；年
+one	一
+two	二
+three	三
+four	四
+ten	十
+six	六
+seven	七
+eight	八
+nine	九
+o'clock	（表示整点）……点钟
+cut	切块
+eat	吃
+cake	蛋糕
+
+`;
+function seedBanks(){
+  const out=[];
+  const mk=(name,lang,voice)=>{
+    const b=newBank(name,lang,'2026-09-01');
+    b.settings.voiceURI=voice; b.settings.pitch=1; b.settings.readHint=false;
+    b.settings.gapRead=12; b.settings.gapWord=20;
+    b.status='active'; b.color=out.length%PALETTE.length;
+    return b;
+  };
+  const cn=mk('三年级上·语文','zh-CN','Google 普通话（中国大陆）');
+  parseBulk(SEED_CN).forEach(bl=>{ const u={id:uid('u'),name:bl.name,weekStart:1,words:[],_open:false}; bl.rows.forEach(r=>u.words.push(mkW(cn,r))); cn.units.push(u); });
+  out.push(cn);
+  const en=mk('三年级上·英语','en-US','Google UK English Female');
+  parseBulk(SEED_EN).forEach(bl=>{ const u={id:uid('u'),name:bl.name,weekStart:1,words:[],_open:false}; bl.rows.forEach(r=>u.words.push(mkW(en,r))); en.units.push(u); });
+  out.push(en);
+  return out;
+}
+function defDB(){
+  return {v:3, settings:{strictGate:false, weekend:false, extraFactor:0.5},
+    banks:[], forced:{}, sessions:[], points:0, ledger:[]};
+}
+// v1（语文/英语固定两科）→ v2（多词库）→ v3（音色/音调 + 默认语速下调）
+function migrate(d){
+  if(d && d.v>=3) return d;
+  if(d && d.v>=2){
+    // 已是多词库结构：把仍用旧默认/偏快语速的词库统一放慢，并补齐新字段
+    (d.banks||[]).forEach(b=>{
+      const st=b.settings||(b.settings={});
+      if(st.rate==null) st.rate=isCJK(b.lang)?0.75:0.7;
+      else if(st.rate>=0.8) st.rate=isCJK(b.lang)?0.75:0.7;
+      if(st.voiceURI==null) st.voiceURI='';
+      if(st.pitch==null) st.pitch=1;
+    });
+    d.v=3; return d;
+  }
+  const nd=defDB();
+  if(!d) return nd;
+  nd.points=d.points||0; nd.ledger=d.ledger||[]; nd.sessions=d.sessions||[];
+  const map={};
+  ['chinese','english'].forEach((k,i)=>{
+    const s=d.subjects&&d.subjects[k];
+    if(!s||!s.units||!s.units.length) return;
+    const b=newBank(s.label||(k==='chinese'?'语文':'英语'), k==='chinese'?'zh-CN':'en-US', (d.settings||{}).startDate);
+    b.units=s.units; b.color=i%PALETTE.length;
+    const old=d.settings||{};
+    ['deadline','masterTarget','errPenalty','maxTarget','hardCap','forcedRatio','unitWeeks','unlockRate','readHint',
+     'dailyCount','reads','gapRead','gapWord','rate','voiceURI','pitch'].forEach(key=>{ if(old[key]!=null) b.settings[key]=old[key] });
+    nd.banks.push(b); map[k]=b.id;
+  });
+  nd.settings.strictGate=!!(d.settings||{}).strictGate;
+  nd.settings.weekend=!!(d.settings||{}).weekend;
+  nd.settings.extraFactor=(d.settings||{}).extraFactor!=null?(d.settings||{}).extraFactor:0.5;
+  Object.keys(d.forced||{}).forEach(k=>{ if(map[k]) nd.forced[map[k]]=d.forced[k] });
+  nd.sessions.forEach(s=>{ if(map[s.sub]) s.bankId=map[s.sub] });
+  nd.v=3; return nd;
+}
+function load(){
+  try{
+    const raw=localStorage.getItem(KEY);
+    if(raw){ const d=JSON.parse(raw); return migrate(d) }
+    const old=localStorage.getItem('dora_dictation_v1');
+    if(old){ const d=JSON.parse(old); const nd=migrate(d); save(nd); return nd }
+  }catch(e){}
+  const d=defDB(); if(LOCKED) d.banks=seedBanks(); return d;
+}
+function save(d){ try{ localStorage.setItem(KEY,JSON.stringify(d||DB)) }catch(e){ toast('存储空间不足，请删掉旧的答卷照片') } }
+let DB=load();
+
+const GS=()=>DB.settings;
+const bankById=id=>DB.banks.find(b=>b.id===id);
+const activeBanks=()=>DB.banks.filter(b=>b.status==='active');
+const archivedBanks=()=>DB.banks.filter(b=>b.status==='archived');
+const colorOf=b=>PALETTE[(b&&b.color)||0];
+
+/* ============ 4. 算法 ============ */
+function currentWeek(b){
+  const a=new Date(b.startDate+'T00:00:00'), n=new Date(todayStr()+'T00:00:00');
+  if(isNaN(a)) return 1;
+  return Math.max(1, Math.floor(Math.floor((n-a)/86400000)/7)+1);
+}
+function isWorkday(){
+  const w=new Date().getDay();
+  return GS().weekend ? true : (w>=1&&w<=5);
+}
+function activePool(b){
+  const wk=currentWeek(b), out=[];
+  b.units.forEach(u=>{ if(u.weekStart<=wk) u.words.forEach(w=>{ if(w.active!==false) out.push(w) }) });
+  return out;
+}
+function weightOf(w,st){
+  const need=Math.max(0, w.target-w.heard);
+  // 已听满目标次数、但还没凑够「连续 2 次正确」的词，给个保底权重 1。
+  // 否则它既不算过关、权重又是 0，会被永久饿死在池子里。
+  const base = need>0 ? need : (w.mastered?0:1);
+  return base * (1 + 0.5*w.errors);
+}
+function hasWork(b){ return activePool(b).some(w=>!w.mastered) }
+// 一次听写大概要几分钟（按每遍朗读约 2 秒估）
+function estMin(b){
+  const s=b.settings;
+  const left=activePool(b).filter(w=>!w.mastered).length;
+  const n=Math.max(1, Math.min(s.dailyCount, left));
+  return Math.round(n*(s.reads*2 + s.gapRead*(s.reads-1) + s.gapWord)/60);
+}
+function pickWords(b,n,revive){
+  const st=b.settings, pool=activePool(b);
+  const forcedIds=new Set(DB.forced[b.id]||[]);
+  const maxErr=Math.floor(n*st.forcedRatio);
+  const chosen=[], used=new Set();
+  const errN=()=>chosen.filter(w=>forcedIds.has(w.id)).length;
+
+  const fp=(DB.forced[b.id]||[]).map(id=>pool.find(w=>w.id===id)).filter(Boolean)
+    .sort((a,b2)=> b2.errors-a.errors || String(a.lastHeardAt||'').localeCompare(String(b2.lastHeardAt||'')));
+  fp.forEach(w=>{ if(chosen.length<n && errN()<maxErr){ chosen.push(w); used.add(w.id) } });
+
+  let cand=pool.filter(w=>!used.has(w.id) && weightOf(w,st)>0
+    && !(forcedIds.has(w.id)&&errN()>=maxErr));
+  while(chosen.length<n && cand.length){
+    const tot=cand.reduce((a,w)=>a+weightOf(w,st),0);
+    let r=Math.random()*tot, pick=cand[cand.length-1];
+    for(const w of cand){ r-=weightOf(w,st); if(r<=0){pick=w;break} }
+    chosen.push(pick); used.add(pick.id);
+    cand=cand.filter(w=>w.id!==pick.id);
+    if(errN()>=maxErr) cand=cand.filter(w=>!forcedIds.has(w.id));
+  }
+  if(revive && chosen.length<n){
+    const rest=pool.filter(w=>!used.has(w.id))
+      .sort((a,b2)=>String(a.lastHeardAt||'').localeCompare(String(b2.lastHeardAt||'')));
+    rest.slice(0,n-chosen.length).forEach(w=>chosen.push(w));
+  }
+  // 最终整段打乱，保证每次听写的词序随机（强制纠错词仍必含，只是不再固定排在前面）
+  for(let i=chosen.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [chosen[i],chosen[j]]=[chosen[j],chosen[i]]; }
+  return chosen;
+}
+function gateStatus(b){
+  const wk=currentWeek(b);
+  const un=b.units.filter(u=>u.weekStart<=wk);
+  if(!un.length) return {ok:true, rate:1, weeks:b.settings.unitWeeks, last:null};
+  const last=un[un.length-1];
+  const ws=last.words.filter(w=>w.active!==false);
+  const m=ws.filter(w=>w.mastered).length;
+  const rate=ws.length? m/ws.length : 1;
+  const weeks=wk-last.weekStart;
+  return {ok:(rate>=b.settings.unlockRate&&weeks>=b.settings.unitWeeks)||!GS().strictGate,
+    rate, weeks, last, okRate:rate>=b.settings.unlockRate, okWeek:weeks>=b.settings.unitWeeks};
+}
+function dsOf(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()) }
+function hasDaily(bid,dt){ return DB.sessions.some(x=>x.date===dt&&x.bankId===bid&&x.type==='daily') }
+function streakDays(bid){
+  let n=0; const d=new Date();
+  if(!hasDaily(bid,dsOf(d))) d.setDate(d.getDate()-1);
+  for(let i=0;i<400;i++){
+    const w=d.getDay();
+    if(!GS().weekend && (w===0||w===6)){ d.setDate(d.getDate()-1); continue }
+    if(hasDaily(bid,dsOf(d))) n++; else break;
+    d.setDate(d.getDate()-1);
+  }
+  return n;
+}
+function todaySessions(bid,type){
+  return DB.sessions.filter(x=>x.date===todayStr()&&x.bankId===bid&&(!type||x.type===type));
+}
+function settle(b,type,words,wrongIds,photo){
+  const st=b.settings; let wrong=0;
+  words.forEach(w=>{
+    w.heard=(w.heard||0)+1; w.lastHeardAt=new Date().toISOString();
+    if(wrongIds.includes(w.id)){
+      wrong++; w.errors=(w.errors||0)+1; w.streak=0;
+      w.target=Math.min((w.target||st.masterTarget)+st.errPenalty, st.maxTarget);
+      w.mastered=false;
+      DB.forced[b.id]=DB.forced[b.id]||[];
+      if(!DB.forced[b.id].includes(w.id)) DB.forced[b.id].push(w.id);
+    }else{
+      w.streak=(w.streak||0)+1;
+      DB.forced[b.id]=(DB.forced[b.id]||[]).filter(x=>x!==w.id);
+      if(w.streak>=2 && w.heard>=w.target) w.mastered=true;
+    }
+    if(!w.mastered && w.heard>=(st.hardCap||99)){ w.mastered=true; w.graduated=true;
+      DB.forced[b.id]=(DB.forced[b.id]||[]).filter(x=>x!==w.id) }
+  });
+  const quality=Math.max(0, 30-3*wrong);
+  const hm=nowHM();
+  const onTime=(type==='extra')?false:(hm<=st.deadline);
+  const timePts=(type==='extra')?0:(onTime?20:10);
+  const factor=(type==='extra')?GS().extraFactor:1;
+  const pts=Math.round((timePts+quality)*factor);
+
+  const rec={id:uid('s'), date:todayStr(), time:hm, bankId:b.id, bankName:b.name, lang:b.lang,
+    type, words:words.map(w=>({id:w.id,text:w.text,ok:!wrongIds.includes(w.id)})),
+    wrong, quality, timePts, pts, onTime, photo:photo||null};
+  DB.sessions.unshift(rec);
+  if(DB.sessions.length>500)DB.sessions.length=500;
+  DB.points+=pts;
+  DB.ledger.unshift({date:todayStr(),pts,bankId:b.id,txt:b.name+' '+(type==='extra'?'加练':'日常')+' '+words.length+' 词'});
+  if(DB.ledger.length>300)DB.ledger.length=300;
+  save();
+  return rec;
+}
+
+/* ============ 5. 语音 ============ */
+let VOICES=[];
+function loadVoices(){ try{VOICES=speechSynthesis.getVoices()||[]}catch(e){VOICES=[]} }
+// 不同设备/浏览器自带的语音质量差异很大；按语言给一组「优先音色」关键词做排名，挑最清晰的
+const VOICE_PRIORITY={
+  'zh':['ting-ting','yaoyao','mei-jia','huihui','google 普通话','sin-ji','microsoft','samantha','natural','premium','yue'],
+  'en':['samantha','google us english','zira','aria','microsoft','natural','fred','daniel','victoria','premium'],
+  'ja':['kyoko','google','microsoft','otsuki','sayaka'],
+  'ko':['yuna','google','microsoft','sora'],
+  'fr':['thomas','google','microsoft','amélie','daniel'],
+  'es':['google','microsoft','paulina','monica'],
+  'de':['google','microsoft','anna','petra','markus']
+};
+function pickVoice(lang, preferUri){
+  if(!VOICES.length)loadVoices();
+  if(preferUri){ const p=VOICES.find(x=>x.voiceURI===preferUri); if(p) return p; }
+  const L=String(lang||'').toLowerCase().replace('_','-');
+  const isZh = L==='zh-cn' || L==='zh' || L==='zh-hans' || /^cmn/i.test(L);
+  let pool=[];
+  if(isZh){
+    // 中文必须选普通话，严禁粤语/台语（iOS 上普通话可能标成 cmn-Hans-CN）
+    pool=VOICES.filter(x=>x.lang&&/^zh[-_]?cn$|^cmn[-_]?hans[-_]?cn$|^cmn[-_]?cn$/i.test(x.lang));
+    if(!pool.length) pool=VOICES.filter(x=>x.lang&&/^zh/i.test(x.lang)&&!/hk|tw|yue|hant/i.test(x.lang));
+    if(!pool.length) pool=VOICES.filter(x=>x.lang&&/^cmn/i.test(x.lang));
+  } else {
+    const pre=L.slice(0,2);
+    pool=VOICES.filter(x=>x.lang&&x.lang.toLowerCase().replace('_','-')===L);
+    if(!pool.length) pool=VOICES.filter(x=>x.lang&&x.lang.slice(0,2).toLowerCase()===pre);
+  }
+  if(!pool.length) pool=VOICES.slice();   // 实在没有同语言音色，退而求其次用任意音色
+  const pr=VOICE_PRIORITY[isZh?'zh':L.slice(0,2)]||[];
+  pool.sort((a,b)=>rk(a)-rk(b));
+  return pool[0]||null;
+  function rk(v){ const n=((v.name||'')+' '+(v.voiceURI||'')).toLowerCase(); let best=999; pr.forEach((kw,i)=>{ if(n.includes(kw)) best=Math.min(best,i); }); return best; }
+}
+if('speechSynthesis' in window){
+  loadVoices();
+  speechSynthesis.onvoiceschanged=()=>{ loadVoices(); const s=document.getElementById('evVoice'); if(s) fillVoiceSelect() };
+}
+let _SPK=false;
+// rate 由词库设置决定；opts.voiceURI 指定音色（为空则自动选最优），opts.pitch 控制音调
+function speak(text,lang,rate,opts){
+  opts=opts||{};
+  return new Promise(res=>{
+    if(!('speechSynthesis' in window)){ setTimeout(res,1200); return }
+    try{
+      const u=new SpeechSynthesisUtterance(text);
+      const v=pickVoice(lang, opts.voiceURI); if(v)u.voice=v;
+      u.lang=lang; u.rate=rate||0.75; u.pitch=(opts.pitch!=null)?opts.pitch:1; u.volume=1;
+      let done=false; const fin=()=>{ if(!done){done=true;_SPK=false;res()} };
+      u.onend=fin; u.onerror=fin; u.onstart=()=>{_SPK=true};
+      // 仅在确有语音残留时才取消，避免每次朗读前都打断上一条（这是造成“跳针/重叠”的主因）
+      if(_SPK){ try{ speechSynthesis.cancel() }catch(e){} }
+      speechSynthesis.speak(u);
+      setTimeout(fin, 9000);
+    }catch(e){ setTimeout(res,1200) }
+  });
+}
+
+/* ============ 6. 播放器 ============ */
+const P={active:false,paused:false,bankId:null,bankName:'',words:[],wi:0,phase:null,done:false,_type:'daily'};
+let RTOKEN=0;  // 播放运行令牌：每次启动 +1，过期的旧循环自动退出，杜绝并发双跑
+function sleep(ms,label){
+  return new Promise(res=>{
+    let left=ms,last=Date.now();
+    P.phase={k:'wait',label,total:ms,left:ms}; paint();
+    const id=setInterval(()=>{
+      const now=Date.now();
+      if(!P.paused && !P.done) left-=(now-last);
+      last=now;
+      if(left<=0){ clearInterval(id); res() }
+      else { P.phase.left=left; paint() }
+    },100);
+  });
+}
+async function runDictation(){
+  const my=RTOKEN;
+  const b=bankById(P.bankId); if(!b)return;
+  P.done=false;
+  for(let i=0;i<P.words.length;i++){
+    if(P.done||my!==RTOKEN)break; P.wi=i;
+    for(let r=0;r<b.settings.reads;r++){
+      if(P.done||my!==RTOKEN)break;
+      P.phase={k:'read',idx:r+1,total:b.settings.reads}; paint();
+      const w=P.words[i];
+      let txt=w.text;
+      if(b.settings.readHint && w.hint) txt=w.text+(isCJK(b.lang)?'，':' , ')+w.hint;
+      await speak(txt, b.lang, b.settings.rate, {voiceURI:b.settings.voiceURI, pitch:b.settings.pitch});
+      if(P.done||my!==RTOKEN)break;
+      const last=r===b.settings.reads-1;
+      if(i===P.words.length-1 && last) break;   // 最后一个词最后一遍后不再空等词间停顿
+      await sleep((last?b.settings.gapWord:b.settings.gapRead)*1000, last?'写完 & 检查':'书写中');
+    }
+  }
+  if(my===RTOKEN){ P.active=false; if(!P.done) goGrade(); }
+}
+function paint(){
+  const m=$('#stage'); if(!m)return;
+  const ph=P.phase||{};
+  const ring=m.querySelector('.ring'), big=m.querySelector('.big'), lb=m.querySelector('.lb'), ord=m.querySelector('.ord');
+  if(ord) ord.innerHTML='第 <b>'+(P.wi+1)+'</b> / '+P.words.length+' 词';
+  if(ph.k==='read'){
+    if(ring)ring.style.setProperty('--p',100);
+    if(big)big.textContent='\uD83D\uDD0A';
+    if(lb)lb.textContent='第 '+ph.idx+' / '+ph.total+' 遍朗读';
+  }else{
+    const sec=Math.ceil((ph.left||0)/1000);
+    if(ring)ring.style.setProperty('--p', 100-((ph.left||0)/(ph.total||1))*100);
+    if(big)big.textContent=sec;
+    if(lb)lb.textContent=ph.label+'（'+sec+' 秒）';
+  }
+}
+function togglePause(){
+  if(!P.active)return;
+  P.paused=!P.paused;
+  try{ P.paused?speechSynthesis.pause():speechSynthesis.resume() }catch(e){}
+  const btn=$('#pauseBtn'); if(btn)btn.textContent=P.paused?'\u25B6 继续':'\u23F8 暂停';
+}
+function stopPlay(){
+  P.done=true; P.active=false; P.paused=false;
+  try{speechSynthesis.cancel()}catch(e){}
+  goGrade();
+}
+
+/* ============ 7. 视图 ============ */
+let TAB='today', DETAIL=null, GRADE=null, STARTED=false;
+const TABS=[{k:'today',n:'今日',i:'✏'},{k:'banks',n:'词库',i:'📚'},{k:'log',n:'记录',i:'📕'},{k:'set',n:'设置',i:'⚙'}].filter(t=>!(LOCKED&&t.k==='set'));
+
+function render(){
+  const top=$('#topbar');
+  if(DETAIL){
+    const b=bankById(DETAIL);
+    top.innerHTML='<button class="back" onclick="go(\'banks\')">\u2039 词库</button>'
+      +'<div class="grow ell b" style="font-size:15px">'+esc(b?b.name:'')+'</div>'
+      +'<div class="pill">'+(DB.points||0)+' 分</div>';
+  }else{
+    top.innerHTML='<div class="logo"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5a2.6 3.8 0 0 1 0 7"/><path d="M19 3a5 8 0 0 1 0 13"/><path d="M3 17 H19"/><path d="M9.8 6 4.9 17"/><circle cx="9.8" cy="6" r="1.2" fill="#ffd24d" stroke="none"/><path d="M4.9 17 3.2 15.8 5.6 15.6Z" fill="#fff" stroke="none"/></svg></span>三年级上<span class="hl">听写</span></div><div class="pill">'+(DB.points||0)+' 分</div>';
+  }
+  $('#tabs').innerHTML=TABS.map(t=>
+    '<button class="'+(t.k===TAB?'on':'')+'" onclick="go(\''+t.k+'\')"><span class="ic">'+t.i+'</span>'+t.n+'</button>').join('');
+  const host=$('#app');
+  if(P.active||STARTED) host.innerHTML=viewPlay();
+  else if(GRADE) host.innerHTML=viewGrade();
+  else if(TAB==='today') host.innerHTML=viewToday();
+  else if(TAB==='banks') host.innerHTML=DETAIL?viewBankDetail():viewBanks();
+  else if(TAB==='log') host.innerHTML=viewLog();
+  else host.innerHTML=viewSet();
+}
+function go(t,id){
+  if((P.active||STARTED)&&t!==undefined){ if(!confirm('听写进行中，离开会中止本次听写。确定？'))return; stopPlay() }
+  TAB=t||'today'; DETAIL=(t==='banks'&&id)?id:null;
+  GRADE=null; STARTED=false; window.scrollTo(0,0); render();
+}
+
+/* ---- 今日：多词库任务清单 ---- */
+function viewToday(){
+  const banks=activeBanks();
+  let h='';
+  if(!banks.length){
+    if(LOCKED){
+      h+='<div class="card"><div class="empty"><div class="e">\uD83D\uDCDA</div><div class="b">本版词库已固定</div>'
+        +'<div class="sm" style="margin-top:6px;line-height:1.7">老师已预置好语文与英语两套词库，打开即可听写。</div></div></div>';
+      return h;
+    }
+    h+='<div class="card"><div class="empty"><div class="e">\uD83D\uDCDA</div><div class="b">还没有在用中的词库</div>'
+      +'<div class="sm" style="margin-top:6px;line-height:1.7">新建一个词库，导入生词，就能开始每天听写。<br>'
+      +'可以同时开最多 '+MAX_ACTIVE+' 个（语文、英语、法语……），各算各的进度。</div></div>'
+      +'<button class="btn" onclick="newBankDialog()">新建第一个词库</button></div>';
+    return h;
+  }
+  let done=0, pts=0, todo=0;
+  const rows=banks.map(b=>{
+    const ss=todaySessions(b.id,'daily');
+    const pool=activePool(b), wk=currentWeek(b);
+    const mastered=pool.filter(w=>w.mastered).length;
+    const grad=pool.filter(w=>w.graduated).length;
+    const forced=(DB.forced[b.id]||[]).length;
+    const extra=todaySessions(b.id,'extra').length;
+    let state, action, sub;
+    if(ss.length){ done++; pts+=ss[0].pts;
+      state='ok'; action='<span class="tag ok">已完成</span>';
+      sub='得分 +'+ss[0].pts+'　'+(ss[0].wrong?('错 '+ss[0].wrong+' 词'):'全对')+(extra?'　加练 '+extra+' 次':'');
+    }else if(!pool.length){ state='none';
+      action='<span class="tag">待导入</span>'; sub='还没有生词，去词库里导入';
+    }else if(!hasWork(b)){ state='none';
+      action='<span class="tag ok">已练完</span>'; sub='这一阶段全过关，可以加新单元或归档';
+    }else{ todo++; state='todo';
+      const n=Math.max(1,Math.min(b.settings.dailyCount, pool.filter(w=>!w.mastered).length));
+      action='<button class="btn sm" onclick="startDaily(\''+b.id+'\')">开始</button>';
+      sub='约 '+n+' 词 · '+estMin(b)+' 分钟 · 截止 '+b.settings.deadline+(forced?' · <span style="color:var(--bad)">待纠错 '+forced+'</span>':'');
+    }
+    return {b,state,action,sub,pool,mastered,grad,wk};
+  });
+
+  const todoMin=rows.filter(r=>r.state==='todo').reduce((a,r)=>a+estMin(r.b),0);
+  const pct=banks.length?Math.round(done/banks.length*100):0;
+  h+='<div class="card"><div class="row"><div class="grow">'
+    +'<div style="font-size:17px;font-weight:700">'+todayStr()+(isWorkday()?'':'　休息日')+'</div>'
+    +'<div class="muted sm">今日 '+done+' / '+banks.length+' 个词库完成'
+    +(pts?' · 已得 '+pts+' 分':'')
+    +(todoMin?' · 待做约 '+todoMin+' 分钟':'')+'</div></div>'
+    +'<div style="text-align:right"><div style="font-size:22px;font-weight:800;color:var(--brand)">'+pct+'%</div>'
+    +'<div class="muted sm">今日进度</div></div></div>'
+    +'<div class="bar"><i class="b" style="width:'+pct+'%"></i></div></div>';
+
+  rows.forEach(r=>{
+    h+='<div class="task" style="--c:'+colorOf(r.b)+'">'
+      +'<div class="row"><span class="dot" style="background:'+colorOf(r.b)+'"></span>'
+      +'<div class="grow"><div class="bkrow" style="padding:0;border:0;cursor:default">'
+      +'<div class="grow"><div class="bt">'+esc(r.b.name)+'</div>'
+      +'<div class="muted sm">'+esc(langName(r.b.lang))+' · 第 '+r.wk+' 周</div></div></div></div>'
+      +'<div>'+r.action+'</div></div>'
+      +'<div class="muted sm" style="margin:6px 0 0 20px">'+r.sub+'</div>'
+      +(r.pool.length?'<div class="bar" style="margin-left:20px"><i style="width:'
+        +Math.round(r.mastered/r.pool.length*100)+'%"></i></div>'
+        +'<div class="muted sm" style="margin-left:20px">过关 '+r.mastered+'/'+r.pool.length
+        +(r.grad?' · <span style="color:var(--warn)">需线下补 '+r.grad+'</span>':'')+'</div>':'')
+      +'</div>';
+  });
+
+  if(todoMin>40){
+    h+='<div class="card tight" style="margin-top:14px"><div class="note w"><b>今日待做约 '+todoMin+' 分钟，偏重了。</b><br>'
+      +'孩子一次坐下来写这么久容易疲。可以三选一：<br>'
+      +'· 把暂时不紧的词库<b>归档</b>（不丢数据，随时恢复）<br>'
+      +'· 进词库里把某个库的「每次词量」调小<br>'
+      +'· 几个库<b>分开时段</b>做，不必一口气写完</div></div>';
+  }
+  if(!isWorkday()){
+    h+='<div class="card tight" style="margin-top:14px"><div class="note">今天是周末，日常任务不打卡也不扣分；想练的话随时可以加练。</div></div>';
+  }else if(todo===0 && done>0){
+    h+='<div class="card tight" style="margin-top:14px"><div class="note ok" style="background:var(--ok-soft);color:var(--ok)">'
+      +'今天的日常听写全部完成了，很棒。还想练的话，去词库里点进任意一个词库「加练一组」。</div></div>';
+  }
+  h+='<h2 class="t">今日节奏</h2><div class="card tight">';
+  banks.forEach(b=>{
+    h+='<div class="row sm muted"><span class="dot" style="background:'+colorOf(b)+'"></span>'
+      +'<span class="grow">'+esc(b.name)+'</span>'
+      +'<b>'+b.settings.dailyCount+' 词 × '+b.settings.reads+' 遍 · '+b.settings.gapRead+'/'+b.settings.gapWord+'s</b></div>';
+  });
+  h+='</div>';
+  return h;
+}
+function startDaily(bid){
+  const b=bankById(bid); if(!b)return;
+  const ws=pickWords(b, b.settings.dailyCount);
+  if(!ws.length){ toast('这个词库已练完，去加新单元吧'); go('banks',bid); return }
+  launch(b,ws,'daily');
+}
+function startExtra(bid){
+  const b=bankById(bid); if(!b)return;
+  const pool=activePool(b);
+  if(!pool.length){ toast('词库里还没有生词'); return }
+  const ws=pickWords(b, Math.min(b.settings.dailyCount,pool.length), true);
+  if(!ws.length){ toast('没有可用生词'); return }
+  launch(b,ws,'extra');
+}
+function launch(b,words,type){
+  if(P.active) return;            // 防止重复触发导致两段播放并发（重叠/跳针/进度跳变）
+  P.words=words; P.wi=0; P.bankId=b.id; P.bankName=b.name; P.paused=false; P.done=false; P._type=type;
+  P.active=true; RTOKEN++;
+  STARTED=true; GRADE=null; save(); render();
+  try{ const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u) }catch(e){}
+  setTimeout(runDictation,260);
+}
+function viewPlay(){
+  const b=bankById(P.bankId);
+  return '<div class="card" id="stage"><div class="stage">'
+    +'<div class="muted sm">'+esc(b?b.name:'')+' 听写中</div>'
+    +'<div class="ord">第 <b>1</b> / '+P.words.length+' 词</div>'
+    +'<div class="ring"><div class="in"><div><div class="big">\uD83D\uDD0A</div><div class="lb">准备</div></div></div></div>'
+    +'<div class="muted sm" style="margin-top:14px">请保持屏幕常亮</div>'
+    +'<div class="row" style="margin-top:14px;gap:8px">'
+    +'<button class="btn sec" style="flex:1" id="pauseBtn" onclick="togglePause()">\u23F8 暂停</button>'
+    +'<button class="btn dang" style="flex:1" onclick="stopPlay()">\u25A0 结束并批改</button></div></div></div>';
+}
+function goGrade(){
+  STARTED=false;
+  GRADE={bankId:P.bankId, type:P._type||'daily', words:P.words, wrong:new Set(), photo:null};
+  render();
+}
+function viewGrade(){
+  const g=GRADE, b=bankById(g.bankId), cn=isCJK(b?b.lang:'');
+  let h='<div class="card"><div class="row"><span class="dot" style="background:'+colorOf(b)+'"></span>'
+    +'<div class="grow"><div class="b">'+esc(b?b.name:'')+' · 批改</div>'
+    +'<div class="muted sm">对照正确答案，点错的那个词把它标红</div></div></div><div style="margin-top:6px">';
+  g.words.forEach((w,i)=>{
+    h+='<div class="gitem"><div class="gno">'+(i+1)+'</div>'
+      +'<div class="gword '+(cn?'cn':'')+'">'+esc(w.text)
+      +(w.hint?'<span class="ghint">'+esc(w.hint)+'</span>':'')+'</div>'
+      +'<button class="gbtn'+(g.wrong.has(w.id)?' bad':'')+'" onclick="toggleW(\''+w.id+'\',this)">'
+      +(g.wrong.has(w.id)?'\u2717':'\u2713')+'</button></div>';
+  });
+  h+='</div><div class="row" style="margin-top:14px;gap:8px;align-items:center">'
+    +'<button class="btn sec sm" onclick="pickPhoto()">\uD83D\uDCF7 拍照留档</button>'
+    +'<span class="grow muted sm">'+(g.photo?'已拍照 \u2713':'可不传')+'</span>'
+    +'<span class="muted sm">错 <b style="color:var(--bad)">'+g.wrong.size+'</b> 个</span></div>'
+    +'<button class="btn" style="margin-top:12px" onclick="submitGrade()">提交并结算积分</button>'
+    +'<button class="btn gho" style="margin-top:9px" onclick="GRADE=null;render()">取消本次</button></div>';
+  return h;
+}
+function toggleW(id,el){
+  const g=GRADE;
+  if(g.wrong.has(id)){g.wrong.delete(id);el.textContent='\u2713';el.classList.remove('bad')}
+  else{g.wrong.add(id);el.textContent='\u2717';el.classList.add('bad')}
+  render();
+}
+function pickPhoto(){
+  const i=document.createElement('input'); i.type='file'; i.accept='image/*'; i.capture='environment';
+  i.onchange=()=>{
+    const f=i.files&&i.files[0]; if(!f)return;
+    const fr=new FileReader();
+    fr.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const W=900, sc=Math.min(1,W/img.width);
+        const c=document.createElement('canvas');
+        c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        GRADE.photo=c.toDataURL('image/jpeg',0.68); render(); toast('照片已留存');
+      };
+      img.onerror=()=>toast('图片读取失败');
+      img.src=fr.result;
+    };
+    fr.readAsDataURL(f);
+  };
+  i.click();
+}
+function submitGrade(){
+  const g=GRADE, b=bankById(g.bankId);
+  if(!b||!g.words.length){ toast('没有可结算的内容'); return }
+  const rec=settle(b,g.type,g.words,[...g.wrong],g.photo);
+  GRADE=null; STARTED=false; render(); showResult(rec);
+}
+function showResult(r){
+  modal('<div class="res"><div class="muted sm">'+esc(r.bankName||'')+' 本次得分</div>'
+    +'<div class="pts">+'+r.pts+'<small>分</small></div>'
+    +'<div class="brk"><div><div class="v" style="color:'+(r.wrong?'var(--bad)':'var(--ok)')+'">'+(r.words.length-r.wrong)+'/'+r.words.length+'</div><div class="k">正确</div></div>'
+    +'<div><div class="v" style="color:var(--brand)">'+r.timePts+'</div><div class="k">时间分</div></div>'
+    +'<div><div class="v">'+r.quality+'</div><div class="k">质量分</div></div></div>'
+    +(r.type==='extra'?'<div class="muted sm" style="margin-top:10px">加练按 '+(GS().extraFactor*10)+' 折计分</div>':'')+'</div>'
+    +(r.wrong?'<div style="margin-top:14px"><div class="b sm">错词（下次优先再听）</div>'
+      +'<div class="wlist">'+r.words.filter(w=>!w.ok).map(w=>'<span class="wchip f">'+esc(w.text)+'</span>').join('')+'</div></div>'
+      :'<div class="note" style="margin-top:14px">全部正确 \uD83C\uDF89 这些词的过关进度又前进了一步。</div>')
+    +'<div class="row" style="margin-top:16px;gap:8px">'
+    +'<button class="btn sec" style="flex:1" onclick="closeModal();go(\'today\')">完成</button>'
+    +'<button class="btn" style="flex:1" onclick="closeModal();startExtra(\''+r.bankId+'\')">再来一组</button></div>');
+}
+
+/* ---- 词库列表 ---- */
+function viewBanks(){
+  const act=activeBanks(), arc=archivedBanks();
+  let h='';
+  h+='<div class="card tight"><div class="row"><div class="grow"><div class="b">在用中的词库</div>'
+    +'<div class="muted sm">'+act.length+' / '+MAX_ACTIVE+' 个 · 每个词库独立计进度与积分</div></div>'
+    +'<span class="tag br">归档 '+arc.length+'</span></div></div>';
+  if(!act.length){
+    if(LOCKED){
+      h+='<div class="card"><div class="empty"><div class="e">\uD83D\uDCDA</div><div class="b">本版词库已固定</div>'
+        +'<div class="sm" style="margin-top:6px">老师已预置好语文与英语两套词库。</div></div></div>';
+    }else{
+      h+='<div class="card"><div class="empty"><div class="e">\uD83D\uDCDA</div><div class="b">还没有词库</div>'
+        +'<div class="sm" style="margin-top:6px">建一个词库，导入生词，开始每天听写。</div></div>'
+        +'<button class="btn" onclick="newBankDialog()">新建词库</button></div>';
+    }
+  }else{
+    act.forEach(b=>{
+      const pool=activePool(b), m=pool.filter(w=>w.mastered).length;
+      const pct=pool.length?Math.round(m/pool.length*100):0;
+      const ss=todaySessions(b.id,'daily');
+      h+='<div class="card"><div class="bkrow" style="padding:0;border:0" onclick="go(\'banks\',\''+b.id+'\')">'
+        +'<span class="dot" style="background:'+colorOf(b)+'"></span>'
+        +'<div class="grow"><div class="bt">'+esc(b.name)+'</div>'
+        +'<div class="muted sm">'+esc(langName(b.lang))+' · 第 '+currentWeek(b)+' 周 · '+b.units.length+' 单元 · '+pool.length+' 词</div>'
+        +(pool.length?'<div class="bar"><i style="width:'+pct+'%"></i></div>':'')+'</div>'
+        +'<div style="text-align:right">'+(ss.length?'<span class="tag ok">今日 \u2713</span>':'<span class="tag">待听写</span>')+'</div></div></div>';
+    });
+  }
+  if(!LOCKED){
+    h+='<button class="btn'+(act.length>=MAX_ACTIVE?' sec':'')+'" style="margin-top:12px" onclick="newBankDialog()">'
+      +(act.length>=MAX_ACTIVE?'\u2039 名额已满，先归档一个':'\uFF0B 新建词库')+'</button>';
+  }
+
+  if(arc.length){
+    h+='<h2 class="t">已归档</h2><div class="card">';
+    arc.forEach(b=>{
+      const n=DB.sessions.filter(s=>s.bankId===b.id).length;
+      h+='<div class="bkrow" style="padding:11px 0">'
+        +'<span class="dot" style="background:#c9ccd3"></span>'
+        +'<div class="grow"><div class="bt" style="color:var(--muted)">'+esc(b.name)+'</div>'
+        +'<div class="muted sm">'+esc(langName(b.lang))+' · '+b.units.length+' 单元 · 累计 '+n+' 次听写</div></div>'
+        +'<button class="btn sm sec" onclick="restoreBank(\''+b.id+'\')">重新启用</button></div>';
+    });
+    h+='</div>';
+  }
+  return h;
+}
+function newBankDialog(){ if(LOCKED){ toast('本版为固定词库，老师已预置好，不能新增词库'); return; } 
+  if(activeBanks().length>=MAX_ACTIVE){
+    modal('<div class="b" style="font-size:16px;margin-bottom:8px">在用词库已达 '+MAX_ACTIVE+' 个</div>'
+      +'<div class="muted sm" style="margin-bottom:14px">同时最多 '+MAX_ACTIVE+' 个。把已经学完的归档，就能腾出名额；归档不会丢数据，随时能重新启用。</div>'
+      +'<button class="btn" onclick="closeModal();go(\'banks\')">去归档</button>'
+      +'<button class="btn gho" style="margin-top:9px" onclick="closeModal()">知道了</button>');
+    return;
+  }
+  modal('<div class="b" style="font-size:16px;margin-bottom:4px">新建词库</div>'
+    +'<div class="muted sm" style="margin-bottom:12px">一个词库 = 一科 / 一套教材，独立算进度</div>'
+    +'<div class="f"><label>名称</label><div class="ctl"><input type="text" id="nbName" placeholder="六年级语文 / 英语 U3"></div></div>'
+    +'<div class="f"><label>语言</label><div class="ctl"><select id="nbLang" onchange="langHint()">'
+    +LANGS.map(l=>'<option value="'+l.k+'"'+(l.k==='zh-CN'?' selected':'')+'>'+esc(l.n)+'</option>').join('')+'</select></div></div>'
+    +'<div class="f" id="nbCus" style="display:none"><label>语言代码</label><div class="ctl"><input type="text" id="nbCusV" placeholder="th-TH"></div></div>'
+    +'<div class="f"><label>学期开始日</label><div class="ctl"><input type="date" id="nbStart" value="'+todayStr()+'"></div></div>'
+    +'<div class="note" id="nbHint" style="margin-top:10px"></div>'
+    +'<div class="row" style="margin-top:14px;gap:8px">'
+    +'<button class="btn sec" style="flex:1" onclick="closeModal()">取消</button>'
+    +'<button class="btn" style="flex:2" onclick="createBank()">创建</button></div>');
+  langHint();
+}
+function langHint(){
+  const k=$('#nbLang').value;
+  if($('#nbCus')) $('#nbCus').style.display=(k==='other')?'flex':'none';
+  const p=presetFor(k);
+  $('#nbHint').innerHTML=k==='other'?'手动填 BCP-47 代码，例如 th-TH、ru-RU。'
+    :'默认节奏：每次 <b>'+p.dailyCount+'</b> 词，每词读 <b>'+p.reads+'</b> 遍，间隔 <b>'+p.gapRead+'s / '+p.gapWord+'s</b>。'
+     +(isCJK(k)?'（汉字书写慢，间隔给得宽）':'（字母书写快，节奏可以紧一点）')+'<br>建好后随时能在词库里改。';
+}
+function createBank(){
+  const name=($('#nbName').value||'').trim();
+  if(!name){ toast('给词库起个名字'); return }
+  let lang=$('#nbLang').value;
+  if(lang==='other') lang=($('#nbCusV').value||'').trim()||'en-US';
+  const b=newBank(name,lang,$('#nbStart').value||todayStr());
+  b.color=DB.banks.length%PALETTE.length;
+  DB.banks.push(b); save(); closeModal(); go('banks',b.id); toast('词库已创建，去导入生词吧');
+}
+function archiveBank(id){
+  const b=bankById(id); if(!b)return;
+  const pool=activePool(b), left=pool.filter(w=>!w.mastered).length;
+  modal('<div class="b" style="font-size:16px;margin-bottom:8px">归档「'+esc(b.name)+'」</div>'
+    +'<div class="muted sm" style="margin-bottom:12px;line-height:1.7">归档后：<br>'
+    +'· 不再出现在每日任务里，也<b>不占用</b> '+MAX_ACTIVE+' 个名额<br>'
+    +'· 词库、进度、听写记录<b>全部保留</b><br>'
+    +'· 随时可以重新启用，接着原来的进度走</div>'
+    +(left?'<div class="note w" style="margin-bottom:12px">还有 <b>'+left+'</b> 个词没过关，归档后它们不会被再抽到。确定学完了吗？</div>'
+          :'<div class="note" style="margin-bottom:12px">已解锁的词全部过关，正是归档的好时机。</div>')
+    +'<div class="row" style="gap:8px"><button class="btn sec" style="flex:1" onclick="closeModal()">取消</button>'
+    +'<button class="btn" style="flex:1" onclick="doArchive(\''+id+'\')">确定归档</button></div>');
+}
+function doArchive(id){
+  const b=bankById(id); if(!b)return;
+  b.status='archived'; b.archivedAt=todayStr(); save(); closeModal(); go('banks'); toast(b.name+' 已归档');
+}
+function restoreBank(id){
+  const b=bankById(id); if(!b)return;
+  if(activeBanks().length>=MAX_ACTIVE){ toast('在用词库已满 '+MAX_ACTIVE+' 个，先归档一个'); return }
+  b.status='active'; delete b.archivedAt; save(); render(); toast(b.name+' 已重新启用');
+}
+function delBank(id){ if(LOCKED){ toast('本版词库已固定，不能删除'); return; } 
+  const b=bankById(id); if(!b)return;
+  if(!confirm('彻底删除「'+b.name+'」？它的词库和听写记录都会消失，不可恢复。\n（只是暂时不用的话，请选「归档」而不是删除）'))return;
+  DB.banks=DB.banks.filter(x=>x.id!==id);
+  delete DB.forced[id];
+  save(); go('banks'); toast('已删除');
+}
+
+/* ---- 词库详情（单元 / 生词 / 本库设置） ---- */
+function viewBankDetail(){
+  const b=bankById(DETAIL); if(!b){DETAIL=null;return viewBanks()}
+  const wk=currentWeek(b);
+  let h='';
+  h+='<div class="card tight"><div class="row"><span class="dot" style="background:'+colorOf(b)+'"></span>'
+    +'<div class="grow"><div class="b">'+esc(b.name)+'</div>'
+    +'<div class="muted sm">'+esc(langName(b.lang))+' · 第 '+wk+' 周 · 连续 '+streakDays(b.id)+' 天</div></div>'
+    +'<span class="tag '+(b.status==='active'?'ok':'')+'">'+(b.status==='active'?'在用中':'已归档')+'</span></div>'
+    +'<div class="row" style="margin-top:11px;gap:7px">'
+    +'<button class="btn sec sm" style="flex:1" onclick="startExtra(\''+b.id+'\')">加练一组</button>'
+    +(LOCKED?'':'<button class="btn sec sm" style="flex:1" onclick="editBank(\''+b.id+'\')">\u270E 设置</button>'
+      +(b.status==='active'
+        ?'<button class="btn sec sm" style="flex:1" onclick="archiveBank(\''+b.id+'\')">归档</button>'
+        :'<button class="btn sm" style="flex:1" onclick="restoreBank(\''+b.id+'\')">重新启用</button>'))
+    +'</div></div>';
+
+  if(!b.units.length){
+    h+='<div class="card"><div class="empty"><div class="e">\uD83D\uDCE5</div><div class="b">还没有单元</div>'
+      +'<div class="sm" style="margin-top:6px;line-height:1.7">本版词库由老师统一维护，没有可导入的空单元。</div></div></div>';
+    return h;
+  }
+  b.units.slice().sort((a,c)=>a.weekStart-c.weekStart).forEach(u=>{
+    const locked=u.weekStart>wk;
+    const ws=u.words.filter(w=>w.active!==false);
+    const m=ws.filter(w=>w.mastered).length;
+    const grad=ws.filter(w=>w.graduated).length;
+    const pct=ws.length?Math.round(m/ws.length*100):0;
+    h+='<div class="unit'+(u._open?' open':'')+'">'
+      +'<div class="uhead" onclick="togUnit(\''+u.id+'\')">'
+      +'<div class="grow"><div class="uname">'+esc(u.name)+' '+(locked?'\uD83D\uDD12':'')+'</div>'
+      +'<div class="muted sm">第 '+u.weekStart+' 周 · '+ws.length+' 词 · 过关 '+m
+      +(grad?' · <span style="color:var(--warn);font-weight:700">需线下补 '+grad+'</span>':'')+'</div>'
+      +'<div class="bar"><i style="width:'+pct+'%"></i></div></div>'
+      +'<span class="tag '+(locked?'':(pct>=90?'ok':(pct>0?'warn':'')))+'">'+(locked?'未解锁':pct+'%')+'</span></div>'
+      +'<div class="ubody">';
+    if(ws.length){
+      h+='<div class="wlist">'+ws.map(w=>
+        '<span class="wchip'+(w.graduated?' g':(w.mastered?' m':((w.errors||0)?' f':'')))+'"'+(LOCKED?'':' onclick="editWord(\''+u.id+'\',\''+w.id+'\')"')+'>'
+        +esc(w.text)+(w.hint?' <span class="h">'+esc(w.hint)+'</span>':'')
+        +'<span class="muted sm"> '+(w.heard||0)+'/'+Math.round((w.target||7)*10)/10+'</span></span>').join('')+'</div>';
+    }else h+='<div class="muted sm">这个单元还没有生词。</div>';
+    h+='<div class="row" style="margin-top:10px;gap:7px;flex-wrap:wrap">'
+      +(LOCKED?'':'<button class="btn sec sm" onclick="openImport(\''+u.id+'\')">\uFF0B 加词</button>'
+      +'<button class="btn sec sm" onclick="addOne(\''+u.id+'\')">\uFF0B 单个</button>'
+      +'<button class="btn gho sm" onclick="editUnit(\''+u.id+'\')">\u270E 单元</button>'
+      +'<button class="btn dang sm" onclick="delUnit(\''+u.id+'\')">删除</button>')+'</div></div></div>';
+  });
+  if(!LOCKED) h+='<button class="btn sec" style="margin-top:12px" onclick="openImport()">\uFF0B 导入新单元</button>';
+  if(LOCKED){
+    h+='<div class="card tight" style="margin-top:12px"><div class="note">本版为固定词库（语文 + 英语），进度与积分会自动保存。坚持每天听写就好。</div></div>';
+  }else{
+    h+='<h2 class="t">全部练完就归档</h2><div class="card tight"><div class="note">'
+      +'这一阶段（当前已解锁的单元）全部过关后，把它<b>归档</b>，空出名额给下一个词库。'
+      +'归档不丢数据，随时能重新启用接着练。<br>当前在用 <b>'+activeBanks().length+'/'+MAX_ACTIVE+'</b> 个词库。</div></div>';
+  }
+  return h;
+}
+function togUnit(id){ const u=bankById(DETAIL).units.find(x=>x.id===id); if(u){u._open=!u._open;render()} }
+function openImport(uid2){ if(LOCKED){ toast('本版词库已固定，不能导入生词'); return; } 
+  const b=bankById(DETAIL), g=gateStatus(b), wk=currentWeek(b);
+  let defStart=1;
+  if(uid2){ const u=b.units.find(x=>x.id===uid2); defStart=u.weekStart }
+  else { const mx=b.units.reduce((a,u)=>Math.max(a,u.weekStart),0); defStart=b.units.length? mx+b.settings.unitWeeks : 1 }
+  const warn=(!uid2 && !g.ok && g.last)
+    ? '<div class="note w" style="margin-bottom:10px">上一单元「'+esc(g.last.name)+'」过关率 '+Math.round(g.rate*100)
+      +'%（'+(g.okWeek?'已':'未')+'满 '+b.settings.unitWeeks+' 周）。建议先巩固再开新单元。</div>' : '';
+  modal('<div class="b" style="font-size:16px;margin-bottom:4px">'+(uid2?'向单元加词':'导入新单元')+'</div>'
+    +'<div class="muted sm" style="margin-bottom:12px">从课本 / Word / PDF 复制生词表，粘贴到下面</div>'+warn
+    +(uid2?'':'<div class="f"><label>单元名称</label><div class="ctl"><input type="text" id="uName" placeholder="第二单元"></div></div>'
+      +'<div class="f"><label>起始周</label><div class="ctl"><input type="number" id="uWeek" value="'+defStart+'" min="1"></div></div>')
+    +'<label class="ck" style="margin:10px 0 6px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="uMul" onclick="updateImportPreview()"> <span>整段含多个单元（按 <b>【】</b> 自动分组，一次导入全部）</span></label>'
+    +'<textarea id="uText" placeholder="天空&#10;苹果 píng guǒ&#10;apple 苹果&#10;school 学校" oninput="updateImportPreview()"></textarea>'
+    +'<div id="uPrev" class="muted sm" style="margin-top:4px"></div>'
+    +'<div class="row" style="margin-top:10px;gap:8px">'
+    +'<button class="btn gho" style="flex:1" onclick="document.getElementById(\'uFile\').click()">\uD83D\uDCC4 选择 txt/csv</button>'
+    +'<span class="muted sm">当前第 '+wk+' 周</span></div>'
+    +'<input type="file" id="uFile" accept=".txt,.csv,.md,text/plain" style="display:none" onchange="readTextFile(this)">'
+    +'<div class="row" style="margin-top:12px;gap:8px">'
+    +'<button class="btn sec" style="flex:1" onclick="closeModal()">取消</button>'
+    +'<button class="btn" style="flex:2" onclick="doImport('+(uid2?"'"+uid2+"'":'null')+')">导入</button></div>');
+}
+function readTextFile(inp){
+  const f=inp.files&&inp.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{ const t=$('#uText'); if(t)t.value=String(r.result||''); updateImportPreview(); toast('已读取 '+f.name) };
+  r.readAsText(f,'utf-8');
+}
+function isWordLine(s){
+  s=s.trim(); if(!s) return false;
+  if(/^[（【\-•·*=\s]/.test(s)) return false;          // 注解（）/分隔符/括号开头
+  if(!/[A-Za-z\u4e00-\u9fff]/.test(s)) return false;   // 至少含一个字母或汉字
+  return true;
+}
+function parseBulk(txt){
+  const blocks=[];
+  txt.split('【').slice(1).forEach(seg=>{
+    const ci=seg.indexOf('】'); if(ci<0) return;
+    const head=seg.slice(0,ci).trim();
+    if(!head || !/(组|单元|课|第\s*\d+\s*周)/.test(head)) return;  // 跳过说明文字里的【】
+    const wm=head.match(/第\s*(\d+)\s*周/);
+    const weekStart=wm?parseInt(wm[1],10):1;
+    const name=head.replace(/\s*·\s*\d+\s*词\s*$/,'');
+    const rows=[];
+    for(const raw of seg.slice(ci+1).split(/\r?\n/)){
+      const l=raw.trim();
+      if(/^[-=—]{3,}$/.test(l) || /^(备注|说明|注[:：])/.test(l)) break;  // 到分隔线/备注即止
+      if(!isWordLine(l)) continue;
+      const ll=l.replace(/^\d+[.．、)）]\s*/,'').replace(/^[-•*·]\s*/,'');
+      const p=ll.split(/\t|,|，|\s{2,}|\s+/).filter(Boolean);
+      if(p[0]) rows.push({text:p[0], py:p[1]||'', hint:p.slice(1).join(' ')});
+    }
+    if(!rows.length) return;
+    blocks.push({name:name||('第 '+(blocks.length+1)+' 单元'), weekStart, rows});
+  });
+  return blocks;
+}
+function mkW(b,r){ return {id:uid('w'), text:r.text, py:r.py||'', hint:r.hint||'',
+  heard:0, target:b.settings.masterTarget, errors:0, streak:0, mastered:false, active:true, addedAt:todayStr()} }
+function updateImportPreview(){
+  const t=$('#uText'), p=$('#uPrev'), c=$('#uMul'); if(!t||!p) return;
+  const has=/\n?[【（]/.test(t.value) || /^【/.test(t.value);
+  if(c) c.checked=has;
+  if(!t.value.trim()){ p.textContent=''; return; }
+  if(has){
+    const n=parseBulk(t.value).length;
+    p.innerHTML='<span style="color:var(--ok)">✓ 检测到 '+n+' 个【单元】，将一次导入全部</span>';
+  } else {
+    const n=parseLines(t.value).length;
+    p.textContent='单单元模式：将创建 1 个单元，共 '+n+' 词';
+  }
+}
+function parseLines(txt){
+  const rows=[];
+  txt.split(/\r?\n/).forEach(line=>{
+    let l=line.trim(); if(!l)return;
+    l=l.replace(/^\d+[.．、)）]\s*/,'').replace(/^[-•*·]\s*/,'');
+    const parts=l.split(/\t|,|，|\s{2,}|\s+/).filter(Boolean);
+    if(!parts.length)return;
+    rows.push({text:parts[0], py:parts[1]||'', hint:parts.slice(1).join(' ')});
+  });
+  return rows;
+}
+function doImport(uid2){
+  const b=bankById(DETAIL);
+  const txt=($('#uText').value||'').trim();
+  if(!txt){ toast('请先粘贴生词'); return }
+  const mul=($('#uMul')&&$('#uMul').checked) || /^【/.test(txt);
+  if(mul){
+    const blocks=parseBulk(txt);
+    if(!blocks.length){ toast('未找到【单元】标记，请检查格式'); return }
+    let total=0, dupe=0;
+    blocks.forEach(bl=>{
+      const unit={id:uid('u'), name:bl.name, weekStart:bl.weekStart, words:[], _open:false};
+      bl.rows.forEach(r=>{
+        if(unit.words.some(w=>w.text===r.text && w.active!==false)){ dupe++; return }
+        unit.words.push(mkW(b,r)); total++;
+      });
+      b.units.push(unit);
+    });
+    save(); closeModal(); render();
+    toast('批量导入 '+blocks.length+' 个单元 / 共 '+total+' 词'+(dupe?'（重复 '+dupe+' 跳过）':''));
+    return;
+  }
+  let unit=uid2? b.units.find(u=>u.id===uid2) : null;
+  if(!unit){
+    const name=($('#uName').value||'').trim()||('第 '+(b.units.length+1)+' 单元');
+    const wk=clamp(parseInt($('#uWeek').value||'1',10)||1,1,99);
+    unit={id:uid('u'), name, weekStart:wk, words:[], _open:true};
+    b.units.push(unit);
+  }
+  const rows=parseLines(txt); let add=0;
+  rows.forEach(r=>{
+    if(unit.words.some(w=>w.text===r.text && w.active!==false)) return;
+    unit.words.push(mkW(b,r)); add++;
+  });
+  unit._open=true; save(); closeModal(); render();
+  toast('新增 '+add+' 个生词'+(add<rows.length?'（重复已跳过）':''));
+}
+function addOne(uid2){
+  const u=bankById(DETAIL).units.find(x=>x.id===uid2); if(!u)return;
+  modal('<div class="b" style="font-size:16px;margin-bottom:10px">向「'+esc(u.name)+'」加词</div>'
+    +'<div class="f"><label>词语</label><div class="ctl"><input type="text" id="wT" placeholder="天空"></div></div>'
+    +'<div class="f"><label>拼音 / 音标</label><div class="ctl"><input type="text" id="wP"></div></div>'
+    +'<div class="f"><label>释义 / 提示</label><div class="ctl"><input type="text" id="wH"></div></div>'
+    +'<div class="row" style="margin-top:12px;gap:8px"><button class="btn sec" style="flex:1" onclick="closeModal()">取消</button>'
+    +'<button class="btn" style="flex:2" onclick="doAddOne(\''+uid2+'\')">添加</button></div>');
+}
+function doAddOne(uid2){
+  const b=bankById(DETAIL), u=b.units.find(x=>x.id===uid2); if(!u)return;
+  const t=($('#wT').value||'').trim(); if(!t){ toast('请填写词语'); return }
+  u.words.push({id:uid('w'), text:t, py:($('#wP').value||'').trim(), hint:($('#wH').value||'').trim(),
+    heard:0, target:b.settings.masterTarget, errors:0, streak:0, mastered:false, active:true, addedAt:todayStr()});
+  u._open=true; save(); closeModal(); render(); toast('已添加');
+}
+function editWord(uid2,wid){
+  const b=bankById(DETAIL), u=b.units.find(x=>x.id===uid2); if(!u)return;
+  const w=u.words.find(x=>x.id===wid); if(!w)return;
+  modal('<div class="b" style="font-size:16px;margin-bottom:6px">'+esc(w.text)+'</div>'
+    +'<div class="muted sm" style="margin-bottom:10px">已听 '+(w.heard||0)+' 次 / 目标 '+Math.round((w.target||7)*10)/10
+    +' 次 · 错 '+(w.errors||0)+' 次 '
+    +(w.graduated?'· <span class="tag warn">听满上限，建议线下补</span>':(w.mastered?'· <span class="tag ok">已过关</span>':''))+'</div>'
+    +'<div class="f"><label>词语</label><div class="ctl"><input type="text" id="eT" value="'+esc(w.text)+'"></div></div>'
+    +'<div class="f"><label>提示</label><div class="ctl"><input type="text" id="eH" value="'+esc(w.hint||'')+'"></div></div>'
+    +'<div class="f"><label>已听次数</label><div class="ctl"><input type="number" id="eHeard" value="'+(w.heard||0)+'"></div></div>'
+    +'<div class="f"><label>错误次数</label><div class="ctl"><input type="number" id="eErr" value="'+(w.errors||0)+'"></div></div>'
+    +'<div class="f"><label>目标次数</label><div class="ctl"><input type="number" step="0.5" id="eTg" value="'+(w.target||7)+'"></div></div>'
+    +'<div class="f"><label>已过关</label><div class="ctl"><div class="sw'+(w.mastered?' on':'')+'" id="eM" onclick="this.classList.toggle(\'on\')"></div></div></div>'
+    +'<div class="row" style="margin-top:12px;gap:8px">'
+    +'<button class="btn dang" style="flex:1" onclick="delWord(\''+uid2+'\',\''+wid+'\')">移除</button>'
+    +'<button class="btn sec" style="flex:1" onclick="closeModal()">取消</button>'
+    +'<button class="btn" style="flex:1" onclick="saveWord(\''+uid2+'\',\''+wid+'\')">保存</button></div>');
+}
+function saveWord(uid2,wid){
+  const b=bankById(DETAIL), u=b.units.find(x=>x.id===uid2); if(!u)return;
+  const w=u.words.find(x=>x.id===wid); if(!w)return;
+  w.text=($('#eT').value||'').trim()||w.text;
+  w.hint=($('#eH').value||'').trim();
+  w.heard=Math.max(0,parseInt($('#eHeard').value||'0',10)||0);
+  w.errors=Math.max(0,parseInt($('#eErr').value||'0',10)||0);
+  w.target=Math.max(1,parseFloat($('#eTg').value||'7')||7);
+  w.mastered=$('#eM').classList.contains('on');
+  if(w.mastered) DB.forced[b.id]=(DB.forced[b.id]||[]).filter(x=>x!==wid);
+  save(); closeModal(); render(); toast('已保存');
+}
+function delWord(uid2,wid){
+  if(!confirm('移除这个生词？它的听写记录也会消失。'))return;
+  const b=bankById(DETAIL), u=b.units.find(x=>x.id===uid2); if(!u)return;
+  u.words=u.words.filter(w=>w.id!==wid);
+  DB.forced[b.id]=(DB.forced[b.id]||[]).filter(x=>x!==wid);
+  save(); closeModal(); render(); toast('已移除');
+}
+function editUnit(uid2){
+  const u=bankById(DETAIL).units.find(x=>x.id===uid2); if(!u)return;
+  modal('<div class="b" style="font-size:16px;margin-bottom:10px">编辑单元</div>'
+    +'<div class="f"><label>名称</label><div class="ctl"><input type="text" id="euN" value="'+esc(u.name)+'"></div></div>'
+    +'<div class="f"><label>起始周</label><div class="ctl"><input type="number" id="euW" value="'+u.weekStart+'"></div></div>'
+    +'<div class="row" style="margin-top:12px;gap:8px"><button class="btn sec" style="flex:1" onclick="closeModal()">取消</button>'
+    +'<button class="btn" style="flex:2" onclick="saveUnit(\''+uid2+'\')">保存</button></div>');
+}
+function saveUnit(uid2){
+  const u=bankById(DETAIL).units.find(x=>x.id===uid2); if(!u)return;
+  u.name=($('#euN').value||'').trim()||u.name;
+  u.weekStart=clamp(parseInt($('#euW').value||'1',10)||1,1,99);
+  save(); closeModal(); render(); toast('已保存');
+}
+function delUnit(uid2){
+  const b=bankById(DETAIL), u=b.units.find(x=>x.id===uid2); if(!u)return;
+  if(!confirm('删除单元「'+u.name+'」及其 '+u.words.length+' 个生词？'))return;
+  b.units=b.units.filter(x=>x.id!==uid2); save(); render(); toast('已删除');
+}
+function editBank(id){
+  const b=bankById(id); if(!b)return;
+  const st=b.settings;
+  if(LOCKED){
+    modal('<div class="b" style="font-size:16px;margin-bottom:4px">'+esc(b.name)+'</div>'
+      +'<div class="muted sm" style="margin-bottom:8px">本版为固定设置，老师已为同学们调好，无需更改。</div>'
+      +'<div class="card tight"><div class="note">'
+      +'语言：'+langName(b.lang)+'<br>'
+      +'朗读声音：'+(st.voiceURI||'（自动选最优）')+'<br>'
+      +'朗读语速：'+st.rate+'<br>'
+      +'每词朗读 '+st.reads+' 遍，每遍间隔 '+st.gapRead+' 秒，词语间隔 '+st.gapWord+' 秒<br>'
+      +'每次词量：'+st.dailyCount+' 词　·　每日最晚 '+st.deadline+'</div></div>'
+      +'<button class="btn" style="margin-top:14px" onclick="closeModal()">知道了</button>');
+    return;
+  }
+  const f=(k,label,val,type,step)=>'<div class="f"><label>'+label+'</label><div class="ctl">'
+    +'<input type="'+type+'" data-k="'+k+'" value="'+val+'"'+(step?' step="'+step+'"':'')+' onchange="setBS(\''+id+'\',\''+k+'\')"></div></div>';
+  const sw=(k,label,on)=>'<div class="f"><label>'+label+'</label><div class="ctl">'
+    +'<div class="sw'+(on?' on':'')+'" onclick="this.classList.toggle(\'on\');setBSw(\''+id+'\',\''+k+'\',this.classList.contains(\'on\'))"></div></div></div>';
+  modal('<div class="b" style="font-size:16px;margin-bottom:4px">'+esc(b.name)+'</div>'
+    +'<div class="muted sm" style="margin-bottom:8px">这个词库的节奏与规则，和其他词库互不影响</div>'
+    +'<h3 style="font-size:13px;font-weight:700;color:var(--muted);margin:14px 0 0">听写节奏</h3>'
+    + f('dailyCount','每次词量',st.dailyCount,'number')
+    + f('reads','每词朗读遍数',st.reads,'number')
+    + f('gapRead','遍间隔（秒）',st.gapRead,'number')
+    + f('gapWord','词间隔（秒）',st.gapWord,'number')
+    + f('rate','朗读语速',st.rate,'number','0.05')
+    + '<div class="f"><label>朗读声音</label><div class="ctl"><select id="evVoice" data-k="voiceURI" data-lang="'+b.lang+'" data-cur="'+esc(st.voiceURI||'')+'" onchange="setBS(\''+id+'\',\'voiceURI\')"><option value="">（自动选最优）</option></select></div></div>'
+    + '<div class="f"><label></label><div class="ctl"><button class="btn sec sm" type="button" onclick="previewVoice(\''+id+'\')">▶ 试听这个声音</button></div></div>'
+    + f('pitch','音调（1=标准）',st.pitch,'number','0.05')
+    + f('deadline','每日最晚时间',st.deadline,'time')
+    + f('startDate','学期开始日',b.startDate,'date')
+    +'<h3 style="font-size:13px;font-weight:700;color:var(--muted);margin:16px 0 0">选词与权重</h3>'
+    + f('masterTarget','周期基准听写次数',st.masterTarget,'number')
+    + f('errPenalty','错一次增加（次）',st.errPenalty,'number','0.5')
+    + f('maxTarget','目标次数封顶',st.maxTarget,'number')
+    + f('hardCap','单词最多听几次（毕业线）',st.hardCap,'number')
+    + f('forcedRatio','错词占比上限',st.forcedRatio,'number','0.1')
+    + f('unitWeeks','单元推进周期（周）',st.unitWeeks,'number')
+    + f('unlockRate','解锁过关率要求',st.unlockRate,'number','0.05')
+    + sw('readHint','朗读时读提示（拼音/释义）',st.readHint)
+    +'<div class="note" style="margin-top:12px">权重 W = max(0, 目标次数 − 已听次数) × (1 + 0.5 × 错误次数)。'
+    +'目标次数封顶 '+st.maxTarget+' 次、听满 '+st.hardCap+' 次自动毕业，是为了防止顽固词无限霸占名额。</div>'
+    +'<div class="row" style="margin-top:14px;gap:8px">'
+    +'<button class="btn dang sm" onclick="delBank(\''+id+'\')">删除词库</button>'
+    +'<button class="btn" style="flex:1" onclick="closeModal()">完成</button></div>');
+  fillVoiceSelect();
+}
+const BRANGE={dailyCount:[1,40,1], reads:[1,5,1], gapRead:[1,120,1], gapWord:[1,180,1],
+  rate:[0.5,1.2,0], pitch:[0.5,2,0], masterTarget:[1,30,1], errPenalty:[0,5,0], maxTarget:[7,40,1],
+  hardCap:[7,60,1], forcedRatio:[0,1,0], unitWeeks:[1,8,1], unlockRate:[0,1,0]};
+function setBS(id,k){
+  const b=bankById(id); if(!b)return;
+  const el=document.querySelector('[data-k="'+k+'"]'); if(!el)return;
+  let v=el.value;
+  if(k==='startDate'){ b.startDate=v; save(); return }
+  if(BRANGE[k]){ const r=BRANGE[k]; v=parseFloat(v); if(isNaN(v))v=b.settings[k];
+    v=clamp(v,r[0],r[1]); if(r[2])v=Math.round(v) }
+  b.settings[k]=v; save();
+}
+function setBSw(id,k,v){ const b=bankById(id); if(!b)return; b.settings[k]=v; save() }
+// 在「词库设置」里列出该语言可用的语音，方便逐一试听挑选最清晰的那个
+function fillVoiceSelect(saved){
+  const sel=document.getElementById('evVoice'); if(!sel)return;
+  loadVoices();
+  const lang=sel.getAttribute('data-lang')||'';
+  const pre=lang.slice(0,2).toLowerCase();
+  const match=VOICES.filter(x=>x.lang&&x.lang.slice(0,2).toLowerCase()===pre);
+  const list=match.length?match:VOICES;   // 同语言没有则列出全部，仍可手动选
+  let html='<option value="">（自动选最优）</option>';
+  list.forEach(v=>{
+    const tag=(v.lang&&v.lang!==lang)?' ('+esc(v.lang)+')':'';
+    html+='<option value="'+esc(v.voiceURI)+'">'+esc(v.name)+tag+'</option>';
+  });
+  sel.innerHTML=html;
+  sel.value=(saved!=null)?saved:(sel.getAttribute('data-cur')||'');
+}
+function previewVoice(id){
+  const b=bankById(id); if(!b)return;
+  const sel=document.getElementById('evVoice');
+  const uri=sel?sel.value:'';
+  const sample=isCJK(b.lang)?'你好，今天我们听写这几个词。':'Hello, let us practice these words today.';
+  speak(sample, b.lang, b.settings.rate, {voiceURI:uri||b.settings.voiceURI, pitch:b.settings.pitch});
+}
+
+/* ---- 记录 ---- */
+function viewLog(){
+  const ss=DB.sessions.slice(0,80);
+  let h='<div class="card tight"><div class="row">'
+    +'<div class="grow"><div class="b">累计积分</div><div class="muted sm">共 '+DB.sessions.length+' 次听写 · '
+    +activeBanks().length+' 个在用词库</div></div>'
+    +'<div style="font-size:26px;font-weight:800;color:var(--brand)">'+(DB.points||0)+'</div></div></div>';
+  if(!ss.length){
+    h+='<div class="card"><div class="empty"><div class="e">\uD83D\uDCC5</div><div class="b">还没有记录</div>'
+      +'<div class="sm" style="margin-top:6px">完成第一次听写后，这里会显示每天的积分与错词。</div></div></div>';
+    return h;
+  }
+  const byDate={};
+  ss.forEach(s=>{ (byDate[s.date]=byDate[s.date]||[]).push(s) });
+  Object.keys(byDate).sort((a,b)=>b.localeCompare(a)).forEach(dt=>{
+    const list=byDate[dt], pts=list.reduce((a,s)=>a+s.pts,0);
+    h+='<h2 class="t">'+dt+'</h2><div class="card">';
+    list.forEach(s=>{
+      const b=bankById(s.bankId);
+      h+='<div style="padding:9px 0;border-bottom:1px solid var(--line)">'
+        +'<div class="row"><span class="dot" style="background:'+colorOf(b||{color:0})+';width:7px;height:7px"></span>'
+        +'<span class="tag '+(s.type==='extra'?'':'br')+'">'+esc(s.bankName||(b?b.name:'已删除'))+'</span>'
+        +(s.type==='extra'?'<span class="tag">加练</span>':'')
+        +'<span class="muted sm">'+esc(s.time)+'</span><span class="grow"></span>'
+        +'<span class="b" style="color:var(--brand)">+'+s.pts+'</span></div>'
+        +'<div class="wlist">'+s.words.map(w=>'<span class="wchip'+(w.ok?' m':' f')+'">'+esc(w.text)+'</span>').join('')+'</div>'
+        +(s.photo?'<div style="margin-top:7px"><img src="'+s.photo+'" style="width:100%;border-radius:9px;border:1px solid var(--line)"></div>':'')
+        +'</div>';
+    });
+    h+='<div class="row" style="margin-top:8px"><span class="muted sm">当日合计</span><span class="grow"></span>'
+      +'<span class="b">+'+pts+' 分</span></div></div>';
+  });
+  return h;
+}
+
+/* ---- 设置（全局） ---- */
+function viewSet(){
+  const st=GS();
+  const f=(k,label,val,type,step)=>'<div class="f"><label>'+label+'</label><div class="ctl">'
+    +'<input type="'+type+'" data-g="'+k+'" value="'+val+'"'+(step?' step="'+step+'"':'')+' onchange="setGS(\''+k+'\')"></div></div>';
+  const sw=(k,label,on)=>'<div class="f"><label>'+label+'</label><div class="ctl">'
+    +'<div class="sw'+(on?' on':'')+'" onclick="this.classList.toggle(\'on\');setGSw(\''+k+'\',this.classList.contains(\'on\'))"></div></div></div>';
+  let deadlines=activeBanks().map(b=>esc(b.name)+' '+esc(b.settings.deadline)).join('　·　');
+  return ''
+  +'<h2 class="t">积分规则（所有词库通用）</h2><div class="card">'
+  + f('extraFactor','加练计分折扣',st.extraFactor,'number','0.1')
+  + sw('strictGate','严格门禁（不达标禁止加单元）',st.strictGate)
+  + sw('weekend','周末也算打卡日',st.weekend)
+  +'</div>'
+  +'<div class="card tight"><div class="note">'
+  +'准时完成 <b>+20</b>；当天 24:00 前完成 <b>+10</b>。<br>'
+  +'全对 <b>+30</b>，每错 1 词 <b>\u22123</b>，质量分扣完为止（不会变负分）。<br>'
+  +'加练按 '+(st.extraFactor*10)+' 折计分，避免重复刷分。<br>'
+  +'每个词库的<b>词量、节奏、截止时间各自独立</b>，在词库里改。</div></div>'
+
+  +'<h2 class="t">每日提醒怎么做</h2><div class="card tight"><div class="note">'
+  +'网页无法可靠地每天定时推送。最稳的做法：<b>在手机自带「时钟」里为每个词库设一个工作日重复闹钟</b>，'
+  +'时间定在各自截止时间前 30 分钟，响铃后打开这个页面，今日清单里点「开始」就行。<br>'
+  +'当前各库截止时间：'+(deadlines||'（还没有词库）')+'<br>'
+  +'把本页「添加到主屏幕」后，图标和 App 一样，打开更快。</div></div>'
+
+  +'<h2 class="t">数据</h2><div class="card">'
+  +'<div class="row" style="gap:8px"><button class="btn sec" style="flex:1" onclick="exportData(1)">完整备份</button>'
+  +'<button class="btn sec" style="flex:1" onclick="exportData(0)">轻量备份</button></div>'
+  +'<button class="btn gho" style="margin-top:9px" onclick="document.getElementById(\'impFile\').click()">从备份恢复</button>'
+  +'<input type="file" id="impFile" accept=".json" style="display:none" onchange="importData(this)">'
+  +'<div class="muted sm" style="margin-top:10px;line-height:1.6">'
+  +'数据只存在这台设备的浏览器里。换手机或清缓存前，务必先导出备份。<br>'
+  +'备份包含全部词库（含已归档）与听写记录。</div>'
+  +'<button class="btn dang" style="margin-top:12px" onclick="resetAll()">清空全部数据</button></div>'
+  +'<div style="height:8px"></div>';
+}
+function setGS(k){
+  const el=document.querySelector('[data-g="'+k+'"]'); if(!el)return;
+  let v=parseFloat(el.value); if(isNaN(v))v=GS()[k];
+  if(k==='extraFactor') v=clamp(v,0,1);
+  GS()[k]=v; save();
+}
+function setGSw(k,v){ GS()[k]=v; save() }
+function exportData(full){
+  const d=JSON.parse(JSON.stringify(DB));
+  if(!full) d.sessions.forEach(s=>s.photo=null);
+  const bl=new Blob([JSON.stringify(d,null,1)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(bl);
+  a.download='听写备份_'+todayStr()+(full?'_完整':'')+'.json';
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+  toast('已导出');
+}
+function importData(inp){
+  const f=inp.files&&inp.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const d=JSON.parse(r.result);
+      if(!d.banks) throw 0;
+      if(!confirm('恢复备份会覆盖当前所有词库与记录，确定？'))return;
+      DB=migrate(d); save(DB); render(); toast('已恢复');
+    }catch(e){ toast('备份文件格式不对') }
+  };
+  r.readAsText(f,'utf-8');
+}
+function resetAll(){
+  if(!confirm('清空全部词库、记录和积分？此操作不可恢复。'))return;
+  if(!confirm('再确认一次：真的要清空吗？'))return;
+  localStorage.removeItem(KEY); localStorage.removeItem('dora_dictation_v1');
+  DB=defDB(); render(); toast('已清空');
+}
+
+/* ============ 8. 启动 ============ */
+Object.assign(window,{go,render,startDaily,startExtra,togglePause,stopPlay,toggleW,submitGrade,pickPhoto,
+ newBankDialog,createBank,langHint,archiveBank,doArchive,restoreBank,delBank,editBank,
+ setBS,setBSw,setGS,setGSw,openImport,doImport,readTextFile,togUnit,addOne,doAddOne,
+ editWord,saveWord,delWord,editUnit,saveUnit,delUnit,exportData,importData,resetAll,
+ closeModal,modal,toast});
+render();
+</script>
+</body>
+</html>

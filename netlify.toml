@@ -1,0 +1,10 @@
+[build]
+  # 单文件静态应用，无需构建步骤
+  command = "echo 'static single-file app — no build needed'"
+  publish = "."
+
+# 单页应用：未知路径回退到 index.html
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

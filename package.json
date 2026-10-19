@@ -1,0 +1,19 @@
+{
+  "name": "dictation-app",
+  "version": "1.0.0",
+  "description": "多词库加权随机听写工具 —— 单文件网页应用，零依赖、可离线，适合家长给孩子做长周期听写练习。",
+  "private": true,
+  "scripts": {
+    "test": "node tests/algorithm.test.js && node tests/render.smoke.js && node tests/bulk-import.test.js && node tests/playback.test.js",
+    "sim": "node tests/semester.sim.js"
+  },
+  "keywords": [
+    "dictation",
+    "听写",
+    "education",
+    "pwa",
+    "spaced-repetition"
+  ],
+  "license": "MIT",
+  "author": "Dora <doreme8812@gmail.com>"
+}

@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# local backup dumps (keep your data out of the repo)
+*.local.json
+backup-*.json
+
+# node (tests are plain node, no deps needed)
+node_modules/
